@@ -1,0 +1,15 @@
+name: Lensfusion
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip>=24
+  - numpy=1.26.4
+  - scipy=1.12.0
+  - hdf5
+  - h5py
+  - pandas
+  - matplotlib
+  - pyyaml
+  - ipykernel
+  - astropy

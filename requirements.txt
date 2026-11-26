@@ -1,0 +1,26 @@
+# Production Python dependencies not provided by environment.yml.
+#
+# IMPORTANT: torch and torchvision are intentionally not listed here.
+# Install the desired official PyTorch CUDA build first, then install this file.
+# This prevents torch-dependent packages below from selecting a different build.
+
+astrodendro==0.3.1
+diffusers==0.32.2
+hydra-core==1.3.2
+imageio==2.34.2
+imageio-ffmpeg==0.5.1
+omegaconf==2.3.0
+packaging>=23
+pillow==10.3.0
+piq==0.8.0
+prettytable==3.10.0
+psutil>=5.9.8
+requests>=2.31
+setproctitle==1.3.3
+torchdiffeq==0.2.5
+torchmetrics==1.5.2
+tqdm>=4.64.1
+transformers==4.46.3
+wandb==0.17.0
+
+# Optional PyAutoLens preprocessing/fitting dependencies are in requirements-optional.txt.

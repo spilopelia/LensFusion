@@ -1,0 +1,7 @@
+paths:
+  data_root: ${repo_root}/data
+  mock_root: ${paths.data_root}/mock
+  priors_root: ${paths.data_root}/legacy/priors
+  slacs_root: ${paths.data_root}/legacy/slacs
+  results_root: ${repo_root}/results
+  cache_root: ${repo_root}/cache

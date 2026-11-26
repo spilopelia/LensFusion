@@ -1,0 +1,3 @@
+# Diagnostic override for existing bundles/caches: use the current shared
+# reference/adaptive definitions instead of an embedded retired configuration.
+enabled: true

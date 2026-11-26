@@ -1,0 +1,29 @@
+source_archive_sha256: 8b1692790ca551494c21858a03aaa5b8de848c084ec047e26144bf8e66ee302d
+mock_split: random_subhalo_resplit_seed42
+download_urls: null
+slacs_repository:
+  url: null
+  revision: null
+assets:
+  mock/lenses.h5:
+    original: random_subhalo_resplit_seed42/test_camera_complete.h5
+    keys:
+    - kappa
+    - lens_light
+    - redshift
+  mock/sources.h5:
+    original: galaxies_testset.h5
+    keys:
+    - galaxies
+  legacy/priors/source.pt:
+    original: galaxies_ema_0.9999_200000.pt
+  legacy/priors/lens.pt:
+    original: joint_mass_light_redshift_new_data/ema_0.9999_200000.pt
+    scalar_cond_dim: 1
+    redshift_cond_dim: 0
+  legacy/priors/lens_slacs.pt:
+    original: joint_mass_light_redshift/ema_0.9999_200000.pt
+  legacy/slacs/:
+    original: observation_slacs_gold_reprocessed
+    filter: F814W
+    download_url: null

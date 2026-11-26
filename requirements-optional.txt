@@ -1,0 +1,2 @@
+# Optional PyAutoLens preprocessing/fitting backend; default full MGE uses SciPy.
+autolens==2026.8.17.1

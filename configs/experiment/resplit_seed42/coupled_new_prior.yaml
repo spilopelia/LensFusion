@@ -1,0 +1,19 @@
+# @package _global_
+# Randomized seed-42 lens test set, retrained scalar-conditioned coupled prior.
+# Compose after full_mge=reference and full_mge_baseline=pointwise.
+# Native-COSMOS population, MGE, sampler and regularizer science is unchanged.
+name: mock${num_images}_nativecosmos_full2x15_it35_tol1e5_pointwise_nestedv2_resplit42_scalarprior_src${task.operator.source_fov}_selection-arcs-v2_noise-signal-v1_mask-v7-gt-light-centre_amp-r4_core-occluded-r8_bcore-ref-v1_contrast-m2to0p1_cap1p5_seed${seed}
+mock_precompute_curation:
+  enabled: true
+  registry_path: configs/curation/test_camera_complete_mass_light_mge_resplit_seed42.yaml
+task:
+  prior_conditioning:
+    coupled_lens:
+      mode: conditional
+      interface: scalar
+      label_names: [lens_redshift]
+      label_values:
+        lens_redshift:
+          mode: scalar
+      cfg:
+        enabled: false

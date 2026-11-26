@@ -1,0 +1,63 @@
+[
+  {
+    "file": "DAPS-MIT.txt",
+    "repository": "zhangbingliang2019/DAPS",
+    "revision": "0b182726f84df1ad26fde4dccebefda4747b82d8",
+    "url": "https://raw.githubusercontent.com/zhangbingliang2019/DAPS/main/LICENSE",
+    "status": "retrieved"
+  },
+  {
+    "file": "PnP-DM-MIT.txt",
+    "repository": "zihuiwu/PnP-DM-public",
+    "revision": "9ae885c74c8d0b1dc099c59ff08a8dd3282b3121",
+    "url": "https://raw.githubusercontent.com/zihuiwu/PnP-DM-public/master/LICENSE",
+    "status": "retrieved"
+  },
+  {
+    "file": "EDM-CC-BY-NC-SA-4.0.txt",
+    "repository": "NVlabs/edm",
+    "revision": "008a4e5316c8e3bfe61a62f874bddba254295afb",
+    "url": "https://raw.githubusercontent.com/NVlabs/edm/main/LICENSE.txt",
+    "status": "retrieved"
+  },
+  {
+    "file": "OpenAI-guided-diffusion-MIT.txt",
+    "repository": "openai/guided-diffusion",
+    "revision": "22e0df8183507e13a7813f8d38d51b072ca1e67c",
+    "url": "https://raw.githubusercontent.com/openai/guided-diffusion/main/LICENSE",
+    "status": "retrieved"
+  },
+  {
+    "file": "fastMRI-MIT.txt",
+    "repository": "facebookresearch/fastMRI",
+    "revision": "91f2df4711adbb6d643df1810f234e4abcf5881b",
+    "url": "https://raw.githubusercontent.com/facebookresearch/fastMRI/main/LICENSE.md",
+    "status": "retrieved"
+  },
+  {
+    "file": "resizer-LICENSE.txt",
+    "repository": "assafshocher/resizer",
+    "status": "unresolved",
+    "reason": "HTTP Error 404: Not Found"
+  },
+  {
+    "file": "Censai-LICENSE.txt",
+    "repository": "AlexandreAdam/Censai",
+    "revision": "4735ee9e6219043bda4197add8d96ae89b16b859",
+    "url": "https://raw.githubusercontent.com/AlexandreAdam/Censai/master/LICENSE",
+    "status": "retrieved"
+  },
+  {
+    "file": "latent-diffusion-MIT.txt",
+    "repository": "CompVis/latent-diffusion",
+    "revision": "a506df5756472e2ebaf9078affdde2c4f1502cd4",
+    "url": "https://raw.githubusercontent.com/CompVis/latent-diffusion/main/LICENSE",
+    "status": "retrieved"
+  },
+  {
+    "file": "Roboto-OFL-1.1.txt",
+    "url": "https://raw.githubusercontent.com/googlefonts/roboto-classic/main/OFL.txt",
+    "status": "retrieved",
+    "basis": "Bundled font name table: SIL OFL 1.1"
+  }
+]

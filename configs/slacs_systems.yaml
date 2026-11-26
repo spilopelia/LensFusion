@@ -1,0 +1,920 @@
+slacs0008:
+  id: slacs0008
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.08
+  source_amp_min: 0.08
+  source_amp_max: 0.48
+  hole_inner_arcsec: 0.6
+  hole_outer_arcsec: 3.95
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0029:
+  id: slacs0029
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.6
+  source_amp_min: 0.6
+  source_amp_max: 1.2
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 1.85
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0157:
+  id: slacs0157
+  source_fov: 3.5
+  source_grid_center:
+    x_arcsec: -0.4
+    y_arcsec: -0.2
+  source_amp_initial: 0.05
+  source_amp_min: 0.05
+  source_amp_max: 0.5
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 4.1
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0216:
+  id: slacs0216
+  source_fov: 2.5
+  source_grid_center:
+    x_arcsec: 0.33
+    y_arcsec: -0.25
+  source_amp_initial: 0.35
+  source_amp_min: 0.35
+  source_amp_max: 0.7
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 4.0
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0252:
+  id: slacs0252
+  source_fov: 1.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.3
+  source_amp_min: 0.3
+  source_amp_max: 1.5
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 1.7
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0330:
+  id: slacs0330
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: -0.1
+    y_arcsec: 0.35
+  source_amp_initial: 1.5
+  source_amp_min: 1.5
+  source_amp_max: 4
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.6
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0728:
+  id: slacs0728
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.25
+  source_amp_min: 0.25
+  source_amp_max: 0.6
+  hole_inner_arcsec: 0.5
+  hole_outer_arcsec: 2.45
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0737:
+  id: slacs0737
+  source_fov: 1.5
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.8
+  source_amp_min: 0.8
+  source_amp_max: 1.5
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 1.65
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0822:
+  id: slacs0822
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.2
+  source_amp_min: 0.2
+  source_amp_max: 0.5
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.4
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0841:
+  id: slacs0841
+  source_fov: 1.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 1.0
+  source_amp_min: 1.0
+  source_amp_max: 4.0
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.9
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0903:
+  id: slacs0903
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: -0.25
+    y_arcsec: 0.05
+  source_amp_initial: 0.25
+  source_amp_min: 0.25
+  source_amp_max: 0.5
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.8
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0912:
+  id: slacs0912
+  source_fov: 5.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.1
+  source_amp_min: 0.1
+  source_amp_max: 0.5
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 5.85
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0936:
+  id: slacs0936
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.1
+  source_amp_min: 0.1
+  source_amp_max: 0.25
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.2
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0946:
+  id: slacs0946
+  source_fov: 1.5
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.9
+  source_amp_min: 0.9
+  source_amp_max: 1.5
+  hole_inner_arcsec: 0.55
+  hole_outer_arcsec: 2.3
+  lens_light_reference:
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    n_live: 75
+    scipy_center_half_width_arcsec: 0.1
+    scipy_axis_ratio_min: 0.2
+    scipy_tol: 1.0e-05
+    fit_edge_margin_pixels: 2.0
+    geometry_radii_arcsec:
+    - 0.6
+    - 1.0
+    - 1.4
+    - 1.8
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    scipy_maxiter: 35
+slacs0956:
+  id: slacs0956
+  source_fov: 4.5
+  source_grid_center:
+    x_arcsec: -0.35
+    y_arcsec: -0.1
+  source_amp_initial: 0.5
+  source_amp_min: 0.5
+  source_amp_max: 2.0
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 4.15
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs0959:
+  id: slacs0959
+  source_fov: 3.5
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 3.5
+  source_amp_min: 3.5
+  source_amp_max: 7.0
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.9
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1020:
+  id: slacs1020
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.2
+    y_arcsec: 0.4
+  source_amp_initial: 0.2
+  source_amp_min: 0.2
+  source_amp_max: 0.6
+  hole_inner_arcsec: 0.45
+  hole_outer_arcsec: 2.75
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1023:
+  id: slacs1023
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.2
+  source_amp_min: 0.2
+  source_amp_max: 0.8
+  hole_inner_arcsec: 0.55
+  hole_outer_arcsec: 3.05
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1029:
+  id: slacs1029
+  source_fov: 4.0
+  source_grid_center:
+    x_arcsec: 0
+    y_arcsec: 0
+  source_amp_initial: 0.4
+  source_amp_min: 0.4
+  source_amp_max: 1.0
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.8
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1032:
+  id: slacs1032
+  source_fov: 4.0
+  source_grid_center:
+    x_arcsec: 0.4
+    y_arcsec: -0.45
+  source_amp_initial: 1.3
+  source_amp_min: 1.3
+  source_amp_max: 2.6
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 3.95
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1142:
+  id: slacs1142
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: -0.3
+    y_arcsec: -0.55
+  source_amp_initial: 0.5
+  source_amp_min: 0.5
+  source_amp_max: 1.5
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.3
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1143:
+  id: slacs1143
+  source_fov: 4.0
+  source_grid_center:
+    x_arcsec: -0.4
+    y_arcsec: -0.5
+  source_amp_initial: 1.5
+  source_amp_min: 1.5
+  source_amp_max: 4.5
+  hole_inner_arcsec: 0.5
+  hole_outer_arcsec: 4.75
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1205:
+  id: slacs1205
+  source_fov: 1.5
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.8
+  source_amp_min: 0.8
+  source_amp_max: 2.4
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.2
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1213:
+  id: slacs1213
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: -0.35
+    y_arcsec: 0.25
+  source_amp_initial: 0.3
+  source_amp_min: 0.3
+  source_amp_max: 1
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.65
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1218:
+  id: slacs1218
+  source_fov: 3.5
+  source_grid_center:
+    x_arcsec: -0.4
+    y_arcsec: -0.5
+  source_amp_initial: 0.4
+  source_amp_min: 0.4
+  source_amp_max: 0.8
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.75
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1250:
+  id: slacs1250
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.2
+    y_arcsec: -0.2
+  source_amp_initial: 0.2
+  source_amp_min: 0.2
+  source_amp_max: 1.0
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 3.15
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1402:
+  id: slacs1402
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.05
+  source_amp_min: 0.05
+  source_amp_max: 0.4
+  hole_inner_arcsec: 0.5
+  hole_outer_arcsec: 2.35
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1420:
+  id: slacs1420
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 2
+  source_amp_min: 2
+  source_amp_max: 5
+  hole_inner_arcsec: 0.45
+  hole_outer_arcsec: 1.9
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1430:
+  id: slacs1430
+  source_fov: 2.5
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.8
+  source_amp_min: 0.8
+  source_amp_max: 2.4
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 3.45
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1432:
+  id: slacs1432
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 2.0
+  source_amp_min: 2.0
+  source_amp_max: 6.0
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.4
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1451:
+  id: slacs1451
+  source_fov: 1.5
+  source_grid_center:
+    x_arcsec: 0.1
+    y_arcsec: -0.1
+  source_amp_initial: 1.5
+  source_amp_min: 1.5
+  source_amp_max: 3.0
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.5
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1525:
+  id: slacs1525
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.2
+  source_amp_min: 0.2
+  source_amp_max: 0.5
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.85
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1627:
+  id: slacs1627
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.3
+  source_amp_min: 0.3
+  source_amp_max: 0.6
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.3
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs1630:
+  id: slacs1630
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.2
+  source_amp_min: 0.2
+  source_amp_max: 1.0
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 3.25
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs2238:
+  id: slacs2238
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.9
+  source_amp_min: 0.9
+  source_amp_max: 1.5
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.15
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs2300:
+  id: slacs2300
+  source_fov: 3.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.07
+  source_amp_min: 0.07
+  source_amp_max: 0.3
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.2
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs2303:
+  id: slacs2303
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: -0.35
+    y_arcsec: -0.3
+  source_amp_initial: 0.4
+  source_amp_min: 0.4
+  source_amp_max: 1
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 3.1
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75
+slacs2341:
+  id: slacs2341
+  source_fov: 2.0
+  source_grid_center:
+    x_arcsec: 0.0
+    y_arcsec: 0.0
+  source_amp_initial: 0.5
+  source_amp_min: 0.5
+  source_amp_max: 1.1
+  hole_inner_arcsec: 0.4
+  hole_outer_arcsec: 2.75
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.4
+    core_admission: 'off'
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    arc_mask_path: ${paths.slacs_root}/${system.id}/f814W/cutout_cr_sci_arc_mask.npy
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-05
+    n_live: 75

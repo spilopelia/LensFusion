@@ -1,0 +1,22 @@
+# @package _global_
+# Optional full-map reference fitted by the normal mock precompute workers.
+task:
+  lens_light_reference:
+    enabled: true
+    backend: scipy_full_mge
+    cache_policy: reuse_or_fit
+    sigma_min_pixels: 1.0
+    gaussians_per_basis: 15
+    num_bases: 2
+    scipy_maxiter: 35
+    scipy_tol: 1.0e-5
+    scipy_center_half_width_arcsec: 0.1
+    scipy_axis_ratio_min: 0.2
+    fit_edge_margin_pixels: 2.0
+    geometry_radii_arcsec: [0.6, 1.0, 1.4, 1.8]
+    geometry_nesting_policy: optimize
+    # Permit core information only when strict arc masking removes at least
+    # half of the otherwise eligible foreground core (not a single pixel).
+    protected_core_radius_arcsec: 0.48
+    core_admission: auto_core_support
+    core_min_unmasked_fraction: 0.5

@@ -1,0 +1,221 @@
+latent: false
+sampling_mode: Both   # ['DAPS','PnPDM','DPS','Both']
+
+# -------------------------
+# DAPS (EDM) global annealing
+# -------------------------
+annealing_scheduler_config:
+  name: edm
+  num_steps: 250
+  sigma_max: 10.0
+  sigma_min: 0.015
+  timestep: poly-7
+
+# -------------------------
+# DAPS PF-ODE diffusion scheduler
+# -------------------------
+diffusion_scheduler_config:
+  name: edm
+  num_steps: 8
+  sigma_min: 0.01
+  timestep: poly-7
+  terminal_projection: none
+
+# -------------------------
+# Optional DAPS prior polish hook
+# -------------------------
+# Applies only to StrongLensingDAPS. It refines the DAPS x0hat prior center
+# before the likelihood/MCMC step. The state remains semantic multiband:
+# source/lens_light are [B,C,H,W], convergence is [B,1,H,W].
+#
+# mode:
+#   none     - disabled.
+#   denoiser - one low-noise denoiser/Tweedie polish of x0hat.
+#   pfode    - short low-noise PF-ODE polish of x0hat.
+# latents accepts: all, none, source, convergence, lens_light, or a comma list.
+prior_polish_config:
+  mode: none
+  latents: source,lens_light
+  apply_sigma_max: null
+  # Iteration-fraction gate over the active DAPS outer-update loop.
+  # Use 0.85/1.0 for late-window x0hat polish, or 1.0/1.0 for final-iteration-only polish.
+  apply_start_fraction: 0.0
+  apply_end_fraction: 1.0
+  rho: 0.03
+  rho_source: 0.03
+  rho_convergence: 0.03
+  rho_lens_light: 0.03
+  # Shared sigma for coupled/hybrid lens priors; normally keep equal to rho_convergence.
+  rho_lens: 0.03
+  blend: 0.0
+  blend_source: 0.4
+  blend_convergence: 0.0
+  blend_lens_light: 0.7
+  noise_scale: 0.0
+  pfode_steps: null
+  verbose: false
+
+# -------------------------
+# Coupled kappa/lens-light prior input policy
+# -------------------------
+# These controls only affect prior.mode=coupled.  Existing checkpoints and
+# experiments remain joint by default.
+coupled_lens_input_config:
+  daps:
+    mode: joint  # joint | convergence_only | joint_then_convergence_only
+    switch_fraction: 0.5
+  pnpdm:
+    mode: joint  # joint | convergence_only
+
+# -------------------------
+# PnPDM outer loop annealing (rho schedule)
+# -------------------------
+
+# -------------------------
+# PnPDM inference-only prior controls
+# -------------------------
+# Default ``full/shared`` preserves the original PnP-DM update. ``relaxed``
+# under-relaxes the prior correction as z + beta * (D(z) - z). ``separate``
+# gives the EDM denoiser an independent eta schedule while the MCMC coupling
+# continues to use pnpdm_annealing_scheduler_config.rho. These diagnostic modes
+# do not retain the exact split-Gibbs posterior interpretation.
+pnpdm_update_config:
+  prior_update_mode: full       # full | relaxed
+  prior_blend_source: 1.0
+  prior_blend_lens: 1.0         # shared by convergence and lens light
+  denoiser_rho_mode: shared     # shared | separate
+  denoiser_rho_type: exponential
+  denoiser_rho: 0.3
+  denoiser_rho_decay_rate: 0.9
+  denoiser_rho_min: 0.015
+  # Complete PnP-DM lens-light freeze.  The selected state and scalar
+  # amplitude are snapshotted once; subsequent likelihood/MCMC and prior/EDM
+  # updates keep them fixed while source and convergence continue updating.
+  lens_light_freeze_mode: none  # none | start | rho_floor | after_iterations
+  lens_light_freeze_after_iterations: null
+  # prior_x freezes the current denoised/prior-side state. likelihood_z freezes
+  # the most recent completed likelihood/MCMC state and its paired amplitude.
+  lens_light_freeze_snapshot: prior_x  # prior_x | likelihood_z
+  # Optional fixed peak-centered latent aperture that remains updateable after
+  # the outer lens-light region and scalar amplitude freeze. likelihood_only
+  # bypasses the lens-light prior in that aperture; likelihood_and_prior keeps
+  # both MCMC and denoiser updates there. Radius is in lens-light latent pixels.
+  lens_light_freeze_center_update_mode: none  # none | likelihood_only | likelihood_and_prior
+  lens_light_freeze_center_radius_pixels: null
+
+pnpdm_annealing_scheduler_config:
+  num_steps: 250
+  rho_type: exponential
+  rho: 0.3
+  rho_decay_rate: 0.9
+  rho_min: 0.015
+
+# -------------------------
+# PnPDM diffusion scheduler 
+# -------------------------
+pnpdm_diffusion_scheduler_config:
+  mode: edm
+  common_kwargs:
+    num_steps: 40
+    sigma_min: null
+    sigma_max: null
+    alpha: 1
+    S_churn: 0
+    S_min: 0
+    S_max: !!float .inf
+    S_noise: 1
+
+  vp_kwargs:
+    solver: euler
+    discretization: vp
+    schedule: vp
+    scaling: vp
+    epsilon_s: 1.0e-3
+
+  ve_kwargs:
+    solver: euler
+    discretization: ve
+    schedule: ve
+    scaling: none
+
+  iddpm_kwargs:
+    solver: euler
+    discretization: iddpm
+    schedule: linear
+    scaling: none
+    C_1: 0.001
+    C_2: 0.008
+    M: 1000
+
+  edm_kwargs:
+    solver: euler
+    discretization: edm
+    schedule: linear
+    scaling: none
+    rho: 7
+
+# -------------------------
+# DPS diffusion scheduler 
+# -------------------------
+dps_annealing_scheduler_config:
+  scale_start: 0.0
+  scale_end: 1.0
+  schedule: sigmoid
+  t_bar: 500
+  sigma_t: 20
+
+dps_diffusion_scheduler_config:
+  num_steps: 1000
+  noise_schedule: linear
+  model_mean_type: epsilon
+  model_var_type: learned_range
+  dynamic_threshold: false
+  clip_denoised: false
+  rescale_timesteps: false
+  timestep_respacing: 1000
+
+# -------------------------
+# Optional per-variable scheduler override placeholders
+# -------------------------
+# Semantic-state rule:
+#   - These scheduler keys configure existing semantic variables only.
+#   - They never create a latent/state variable.
+#
+# Sigma policy by prior.mode:
+#   none:      source uses source schedule; convergence uses convergence schedule.
+#   separate:  source/convergence/lens_light each may use its own schedule.
+#   coupled:   convergence and lens_light share one lens sigma. In the current
+#              config schema this shared sigma is read from the convergence
+#              scheduler; lens_light scheduler keys are ignored by coupled-prior
+#              calls and should normally stay null.
+#   hybrid:    same shared lens sigma policy as coupled, including marginal
+#              convergence/lens_light prior terms.
+annealing_scheduler_source_config: null
+annealing_scheduler_convergence_config: null
+# Separate-mode lens-light scheduler only. Do not use this to create lens_light
+# or to define an independent coupled-prior light channel.
+annealing_scheduler_lens_light_config: null
+
+pnpdm_annealing_scheduler_source_config: null
+pnpdm_annealing_scheduler_convergence_config: null
+# Separate-mode lens-light scheduler only.
+pnpdm_annealing_scheduler_lens_light_config: null
+
+pnpdm_diffusion_scheduler_source_config: null
+pnpdm_diffusion_scheduler_convergence_config: null
+# Separate-mode lens-light diffusion scheduler only.
+pnpdm_diffusion_scheduler_lens_light_config: null
+
+diffusion_scheduler_source_config: null
+diffusion_scheduler_convergence_config: null
+# Separate-mode lens-light diffusion scheduler only.
+diffusion_scheduler_lens_light_config: null
+
+dps_annealing_scheduler_source_config: null
+dps_annealing_scheduler_convergence_config: null
+# Separate-mode lens-light scheduler only.
+dps_annealing_scheduler_lens_light_config: null
+dps_diffusion_scheduler_source_config: null
+dps_diffusion_scheduler_convergence_config: null
+# Separate-mode lens-light diffusion scheduler only.
+dps_diffusion_scheduler_lens_light_config: null

@@ -1,0 +1,36 @@
+precompute_batch_size: 100
+mge_workers: 8
+precompute_tasks: 8
+inference_tasks: 8
+gpus_per_job: 2
+post_eval_chunk: 100
+precompute_output:
+  mode: mge_materialize
+  checkpoint:
+    enabled: false
+    resume: false
+    finalize_only: false
+slacs_preview:
+  num_runs: 10
+  name: preview
+  trajectory:
+    record: true
+    save_video: true
+    save_raw: false
+sweep_output:
+  mode: bundle_only
+  checkpoint:
+    enabled: true
+    resume: false
+    finalize_only: false
+    incompatible_policy: error
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: ${save_dir}/${name}/hydra
+  output_subdir: null
+prepared_inference:
+  mge_cache:
+    policy: require
+    lookup: manifest_index

@@ -1,0 +1,870 @@
+# @package _global_
+# Canonical native-COSMOS science baseline for all new mock campaigns.
+# It keeps the current observation-style inference settings while drawing
+# Einstein radius and source/lens peak contrast explicitly; source HLR is measured
+# from the native COSMOS morphology without rescaling.
+#
+# Compose with:
+#   +data=strong-lensing
+#   +task=strong_lensing_source_fov_trilatent
+#   +sampler=edm_sl
+#   +prior_models/source=source_norm_test
+#   +prior_models/coupled_lens=coupled_lens_redshift_test
+#   +experiment=mock_observation_matched_population_native_cosmos_v1
+
+task_group: [pixel, pnpdm]
+prior:
+  mode: coupled
+
+# Generic mock-workflow identity/execution values. Scheduler resources remain in
+# scripts/mock_experiment/*_job.sh; these are ordinary Hydra runtime settings.
+num_images: 5000
+batch_size: 100
+num_runs: 10
+name: mock${num_images}_nativecosmos_src${task.operator.source_fov}_selection-arcs-v2_noise-signal-v1_mask-v7-gt-light-centre_amp-r4_core-occluded-r8_bcore-ref-v1_contrast-m2to0p1_cap1p5_seed${seed}
+save_dir: ./results/mock_run
+
+# Large aggregate campaigns persist only canonical bundles/checkpoints during
+# inference; human-facing QC is deferred to post_eval.
+artifacts:
+  sample_previews: false
+  per_sample_final: false
+trajectory:
+  record: false
+  save_raw: false
+  save_video: false
+diagnostics:
+  render_policy: deferred
+  sample_limit_per_chunk: 4
+
+# The accepted mock cohort is defined before noise/inference.
+mock_measurement_selection:
+  enabled: true
+  # Explicit population mode owns the ER support; disable the legacy post-scale floor
+  # so near-boundary targets are not rejected a second time after interpolation.
+  minimum_einstein_radius_arcsec: 0.0
+  minimum_lensed_source_components: 2
+  accept_connected_arcs: true
+  minimum_arc_coverage_deg: 180.0
+  minimum_arc_annular_flux_fraction: 0.8
+  minimum_arc_dominant_flux_fraction: 0.8
+  maximum_arc_radial_scatter_fraction: 0.35
+  arc_radial_min_er: 0.5
+  arc_radial_max_er: 1.5
+  component_smoothing_sigma_pix: 1.0
+  component_threshold_fraction_of_peak: 0.05
+  max_source_attempts_per_lens: 16
+  max_lens_replacements: 4
+  # Reject native COSMOS sources with substantial positive emission at the grid edge.
+  # Either threshold can independently reject. Calibrate using the read-only sweep.
+  source_boundary_filter:
+    enabled: true
+    border_width_pixels: 1
+    max_border_flux_fraction: 0.01
+    max_border_peak_fraction: 0.05
+    # Consecutive bright pixels along one outermost edge (not an aggregate count).
+    min_border_contact_pixels: 3
+
+# Canonical physical-mock randomness is keyed by global sample identity and
+# drawn on CPU. The realized amplitudes/noise are then transferred to the normal
+# mock forward-model device; DAPS/PnP-DM inference RNG remains unchanged.
+mock_randomness:
+  policy: cpu_per_sample_v1
+  base_seed: ${seed}
+
+
+# Persistent human-reviewed scientific curation.  Unlike audit outputs, this
+# registry is version-controlled and keyed by physical lens identity rather
+# than experiment sample ID.
+mock_precompute_curation:
+  enabled: true
+  registry_path: configs/curation/test_camera_complete_mass_light_mge_v2.yaml
+
+# Optional reviewed exceptions for one cohort, guarded by exact measurement/noise.
+mock_observation_center_curation:
+  enabled: false
+  registry_path: null
+
+# Clean foreground centre; independent of the raw measurement search.
+mock_light_center:
+  search_radius_pixels: 16.0
+  smoothing_sigma_pixels: 1.0
+
+# Candidate population realization. Raw HDF5 fields provide morphology; these
+# ER and peak-contrast targets define the angular/source-lens difficulty distribution explicitly while source HLR follows the native COSMOS distribution on the fixed source grid.
+mock_population:
+  enabled: true
+  # Use the campaign-global sample count to keep ER and peak-contrast draws chunk-stable. Source HLR itself is not rescaled in this profile.
+  sampling_design: latin_hypercube
+  source_hlr:
+    # Preserve the native COSMOS source-size distribution on the 2.5-arcsec /
+    # 128-pixel source grid. The schema still declares the reference bounds so
+    # Hydra CLI overrides remain legal, but no source-plane dilation is applied.
+    distribution: native_cosmos
+    # Keep the complete maintained source-HLR schema visible to Hydra.
+    # These shape/support parameters are inactive for distribution=native_cosmos;
+    # the selected raw source tensor is not geometrically rescaled.
+    mean_log10_arcsec: -0.8521576
+    sigma_log10_arcsec: 0.3235906
+    min_arcsec: 0.05
+    max_arcsec: 0.50
+  einstein_radius:
+    distribution: uniform
+    # Likewise inactive for distribution=uniform, but part of the maintained
+    # truncated-normal population interface.
+    mean_arcsec: 1.22037
+    sigma_arcsec: 0.25035
+    min_arcsec: 0.5
+    max_arcsec: 2.0
+  peak_contrast:
+    definition: source_over_lens
+    domain: psf_convolved_measurement
+    distribution: log10_uniform
+    min_log10: -2.0
+    # Source/lens post-PSF peak contrast is drawn on [0.01, 10**0.1].
+    # This native-COSMOS baseline population is less source-dominated than the archived
+    # U[-2,1] campaign; native morphology and arc-selection rules are unchanged.
+    max_log10: 0.1
+  amplitude_support:
+    # Source amplitude is an independent uniform GT nuisance draw; inference
+    # uses the broader [0.2,4.0] interval. Lens-light amplitude is derived analytically
+    # from source amplitude, unit-component peaks, and target peak contrast.
+    source_min: 0.3
+    source_max: 2.0
+  source_hlr_tolerance_fraction: 0.05
+  einstein_radius_tolerance_fraction: 0.02
+  source_hlr_correction_iterations: 1
+
+# SLACS-like benchmark noise informed by 38 Gold uncertainty-map fits.
+# Draw independent background/slope values once per physical system. Variance
+# increases with total post-PSF intensity without saturation; all repeats share y/sigma.
+mock_noise:
+  mode: fixed_plus_signal_gaussian
+  background_sigma_mode: uniform
+  background_sigma_min: 0.007
+  background_sigma_max: 0.010
+  signal_variance_coefficient_mode: uniform
+  signal_variance_coefficient_min: 0.00035
+  signal_variance_coefficient_max: 0.00055
+  variance_floor: 1.0e-12
+
+# GT amplitude population for the mock measurement.
+task:
+  operator:
+    # The source grid now carries the native COSMOS HLR distribution directly.
+    # All angular planes are explicit science identity for this campaign.
+    image_fov: 7.68
+    kappa_fov: 7.68
+    lens_light_fov: 7.68
+    source_fov: 2.5
+    source_grid_center:
+      x_arcsec: 0.0
+      y_arcsec: 0.0
+    sigma: 0.008  # operator fallback; active likelihood uses mock_noise sigma map.
+
+    # GT source amplitudes remain uniform on [0.3,2.0]; inference uses a broader
+    # absolute interval [0.2,4.0]. Source starts at the lower bound (0.2), stays
+    # frozen through the first half of DAPS, then fits; PnP-DM inherits and continues
+    # fitting. Lens light keeps the maintained MGE initializer/bounds.
+    amplitudes:
+      fitting:
+        update_mode: least_squares
+        eps: 1.0e-12
+        ridge: 1.0e-06
+        region_normalization: inverse_variance_weight_sum
+        source_region_weight: 1.0
+        lens_light_region_weight: 1.0
+        joint_fit_mask:
+          mode: full
+          arc_mask: null
+      source:
+        mode: fit
+        parameterization: shared_scalar
+        init:
+          mode: lower_bound
+          # Source initialization remains the lower bound, matching the maintained
+          # DAPS schedule without any per-system source-amplitude estimator.
+          value: null
+        fixed: true
+        unfreeze_after: null
+        bounds:
+          mode: absolute
+          min: 0.2
+          max: 4.0
+        damping: 0.1
+        lr: 0.001
+        fit_mask:
+          mode: arc
+          # Use the same materialized synthetic arc-support mask for the
+          # source-amplitude reference and source-amplitude fitting. This is the
+          # mock analogue of the manually supplied observation arc mask.
+          arc_mask:
+            type: synthetic_lensed_source_arc
+            # Null tombstones clear the base task's generated-arc geometry.
+            center_mode: null
+            center_x: null
+            center_y: null
+            center_search_radius_pixels: null
+            center_search_radius_arcsec: null
+            path: null
+            inner_radius_pixels: null
+            outer_radius_pixels: null
+            inner_radius_arcsec: null
+            outer_radius_arcsec: null
+            inner_er_ratio: null
+            outer_er_ratio: null
+            er_source: null
+            ring_min_radius_pixels: null
+            ring_min_radius_arcsec: null
+            pixels_min_radius_pixels: null
+            pixels_min_radius_arcsec: null
+            pixels_min_radius_er_ratio: null
+        stage_policy:
+          daps:
+            initial_value: config
+            fit_policy: scheduled
+            release_fraction: 0.5
+          pnpdm:
+            initial_value: previous_stage
+            fit_policy: fit
+      lens_light:
+        fit_target_mode: observation
+        mode: fit
+        parameterization: shared_scalar
+        init:
+          mode: mge
+        mge:
+          fit_radius_pixels: 4.0
+          # Retry rejected compact amplitude fits at larger support.
+          recovery_radius_pixels: 12.0
+          num_gaussians: 8
+          sigma_min_pixels: 1.0
+          sigma_max_pixels: null
+          center_half_width_pixels: 0.5
+          axis_ratio_min: 0.2
+          # The 5000-system benchmark should not lose a full chunk to a rare
+          # foreground-light initializer failure. Normal fits stay unchanged; a
+          # failing sample alone gets a larger deterministic retry, then falls
+          # back to the measurement-peak amplitude/bounds if MGE remains unusable.
+          failure_policy: robust
+          extended_retry_maxiter: 180
+          fallback_mode: measurement_peak
+          # Retained as a diagnostic only: post-PSF peak mismatch no longer
+          # rejects an otherwise finite MGE fit.
+          peak_qc_sigma: 3.0
+          # Only the scalar amplitude reference is calibrated, not MGE pixels.
+          # The 500-system U[-2,0.1] offline cap sweep motivates a 1.5 up-only
+          # cap; preserve measured/PSF and foreground-centre fit semantics.
+          amplitude_reference_max_scale: 1.5
+        fixed: true
+        unfreeze_after: null
+        bounds:
+          mode: mge_relative
+          upper_factor: 1.2
+          measurement_upper_floor_factor: 2.0
+        damping: 0.1
+        lr: 0.001
+        fit_mask:
+          mode: arc
+          arc_mask:
+            type: annulus_pixel
+            # Foreground scalar aperture shares the persisted observation
+            # anchor. ER/mass geometry remains mass-centred.
+            center_mode: observation_center
+            center_x: null
+            center_y: null
+            center_search_radius_pixels: 16
+            center_search_radius_arcsec: null
+            path: null
+            inner_radius_pixels: 0
+            outer_radius_pixels: 4
+            inner_radius_arcsec: null
+            outer_radius_arcsec: null
+            inner_er_ratio: null
+            outer_er_ratio: null
+            er_source: null
+            ring_min_radius_pixels: null
+            ring_min_radius_arcsec: null
+            pixels_min_radius_pixels: null
+            pixels_min_radius_arcsec: null
+            pixels_min_radius_er_ratio: null
+        stage_policy:
+          daps:
+            initial_value: config
+            fit_policy: frozen
+          pnpdm:
+            initial_value: previous_stage
+            fit_policy: frozen
+
+    # Protect an arc-marked host-centre pixel even with plentiful outer support.
+    # Search uses supplied GT-light core; MGE uses the persisted observation core.
+    # Outer shape-fitting support remains strictly arc-excluded.
+    # Fit the exact noisy measurement around the persisted observation anchor.
+    # Supplied clean-light centre remains an independent reviewed/audit input.
+    lens_light_regularizer_mge_source_mode: measurement_arc_excluded
+    lens_light_regularizer_mge_arc_exclusion_scope: all_anchors
+    foreground_mask_policy:
+      core_radius_pixels: 8.0
+      core_radius_arcsec: null
+      center_search: {exclude_arcs: true, core_admission: auto_center_occluded}
+      amplitude_mge: {exclude_arcs: true, core_admission: auto_center_occluded}
+      regularizer_inner_mge: {exclude_arcs: true, core_admission: auto_center_occluded}
+      regularizer_outer_mge: {exclude_arcs: true, core_admission: "off"}
+    # This production population explicitly owns the reviewed rare-case
+    # single_outer interpretation used by the large mock campaign. Generic
+    # workflow scripts do not inject scientific MGE policy from shell.
+    lens_light_regularizer_mge_non_nested_policy: single_outer
+
+    # Legacy global-sample-ID repair is disabled for this maintained campaign.
+    # Reviewed host-centre decisions are owned by mock_precompute_curation and
+    # keyed by kappa stream/family identity. Historical workflows can still use
+    # this operator field when no curation registry is configured.
+    mock_host_center_peak_exclusion:
+      enabled: false
+      sample_ids: []
+      radius_pixels: 4.0
+
+    measurement_peak_mode: center_circle
+    measurement_peak_center_mode: image_center
+    measurement_peak_center_x: null
+    measurement_peak_center_y: null
+    measurement_peak_radius_pixels: 16.0
+    measurement_peak_radius_arcsec: null
+    measurement_peak_positive_only: true
+    measurement_peak_floor: 0.0
+
+    # Explicit truth-assisted benchmark: reviewed clean foreground-host coordinate.
+    # Mass centre remains independent; noisy measurements still own both MGE fits.
+    # Observation datasets retain their native data-derived centre policy.
+    observation_center:
+      mode: mock_gt_lens_light
+      x: null
+      y: null
+
+    # Mock mask adaptation of the maintained observation run. The observation
+    # file arc mask becomes the materialized GT-lensed-source mask. The central
+    # source likelihood-gradient exclusion uses the persisted reviewed GT-light
+    # observation centre in this controlled benchmark. GT-kappa remains
+    # available only for mock construction / truth bookkeeping.
+    use_variable_gradient_masks: true
+    source_mask_type: center_circle
+    source_mask_downweight: 0.0
+    source_mask_pixel_radius: null
+    source_mask_radius_arcsec: 0.20
+    source_mask_exclude_default_arc: true
+    source_mask_center_mode: observation_center
+    source_mask_center_x: null
+    source_mask_center_y: null
+    source_mask_center_search_radius_pixels: 16
+    source_mask_center_search_radius_arcsec: null
+    # Mass-domain truth centre: this independently owns mock mass placement and
+    # GT Einstein-radius geometry. It must not follow a physical stellar-light
+    # offset or any reviewed light-companion exclusion.
+    mock_mass_center_mode: gt_kappa_peak
+    mock_mass_center_x: null
+    mock_mass_center_y: null
+    mock_mass_center_search_radius_pixels: 16
+    mock_mass_center_search_radius_arcsec: null
+    # Mock-only choice: kappa has neither a central likelihood-gradient mask
+    # nor a central-image regularizer. Observations retain both configured controls.
+    convergence_center_gradient_mask:
+      mode: none
+      radius_pixels: null
+      radius_arcsec: null
+      weight: 1.0
+      exclude_default_arc: false
+    lens_light_center_gradient_mask:
+      mode: none
+      radius_pixels: null
+      radius_arcsec: null
+      weight: 1.0
+    lens_light_mask_type: default_arc
+    lens_light_arc_downweight: 1.0
+    lens_light_mask_inner_er_ratio: null
+    lens_light_mask_outer_er_ratio: null
+    lens_light_mask_inner_pixel_radius: null
+    lens_light_mask_outer_pixel_radius: null
+    lens_light_mask_radius_er_ratio: null
+    lens_light_mask_pixel_radius: null
+    # Foreground-light masks are light-domain quantities. The independent
+    # mock_mass_center_* fields inherited from the task continue to own ER and
+    # mass geometry.
+    lens_light_mask_center_mode: observation_center
+    lens_light_mask_center_x: null
+    lens_light_mask_center_y: null
+    lens_light_mask_center_search_radius_pixels: 16
+    lens_light_mask_center_search_radius_arcsec: null
+    lens_light_mask_er_source: gt
+    lens_light_mask_gt_er_pixel_radius: null
+    default_arc_mask_type: synthetic_lensed_source_arc
+    default_arc_mask_path: null
+    default_arc_mask_center_mode: null
+    default_arc_mask_center_x: null
+    default_arc_mask_center_y: null
+    default_arc_mask_center_search_radius_pixels: null
+    default_arc_mask_center_search_radius_arcsec: null
+    default_arc_mask_inner_radius_pixels: null
+    default_arc_mask_outer_radius_pixels: null
+    default_arc_mask_inner_radius_arcsec: null
+    default_arc_mask_outer_radius_arcsec: null
+    default_arc_mask_inner_er_ratio: null
+    default_arc_mask_outer_er_ratio: null
+    # Materialized synthetic masks already encode their geometry; do not
+    # inherit the base task's ER-derived canonical-mask geometry.
+    default_arc_mask_er_source: null
+    default_baseline_arc_mask_type: synthetic_lensed_source_baseline
+    default_baseline_arc_mask_path: null
+    default_baseline_arc_mask_center_mode: null
+    default_baseline_arc_mask_center_x: null
+    default_baseline_arc_mask_center_y: null
+    default_baseline_arc_mask_center_search_radius_pixels: null
+    default_baseline_arc_mask_center_search_radius_arcsec: null
+    default_baseline_arc_mask_inner_radius_pixels: null
+    default_baseline_arc_mask_outer_radius_pixels: null
+    default_baseline_arc_mask_inner_radius_arcsec: null
+    default_baseline_arc_mask_outer_radius_arcsec: null
+    default_baseline_arc_mask_inner_er_ratio: null
+    default_baseline_arc_mask_outer_er_ratio: null
+    default_baseline_arc_mask_er_source: null
+    synthetic_lensed_source_masks:
+      enabled: true
+      threshold_mode: relative
+      relative_threshold: 0.03
+      minimum_radius_pixels: null
+      minimum_radius_arcsec: 0.0
+      dilation_pixels: 1
+      ring_inner_percentile: 5.0
+      ring_outer_percentile: 95.0
+      ring_margin_pixels: 3.0
+      ring_minimum_radius_pixels: null
+      ring_minimum_radius_arcsec: 0.0
+      baseline_arc_buffer_pixels: 2
+      minimum_selected_pixels: 5
+      insufficient_arc_policy: error
+      persist_bundle: true
+
+    regularizer_channel_reduce: sum
+    regularizers:
+      source: []
+      kappa: []
+      lens_light: []
+      image_plane:
+        # Same weight/stage schedule as the newest observation run; only the
+        # observation file mask is replaced by the materialized mock arc mask.
+        - name: source_arc_support_from_backprojection
+          weight: 10.0
+          target_variables: [source]
+          stage_weight:
+            daps:
+              weight: 1.0
+              schedule:
+                start: 0.0
+                final: 1.0
+                scheme: step
+                warmup_fraction: 0.0
+                hold_fraction: 0.5
+                warmup_mode: zero
+            pnpdm: 1.0
+          mask_mode: arc
+          mask_domain: image_plane
+          arc_mask_type: default_arc
+          source_support_mode: rasterized
+          source_support_dilation_pixels: 3
+          source_support_soft_sigma_pixels: 0.0
+          loss_type: outside_l1
+          normalize_by: none
+          flux_positive: relu
+          detach_backprojection: true
+          inside_compact_weight: 0.0
+          inside_compact_loss_type: l1
+          inside_compact_area_mode: backproject_area_scaled
+          inside_compact_area_scale: 1.0
+          inside_compact_normalize_by: none
+
+        - name: arc_backprojection_compactness
+          diagnostic_id: kappa_backproject_compact
+          weight: 100.0
+          target_variables: [convergence]
+          stage_weight:
+            daps: 1.0
+            pnpdm: 0.0
+          schedule:
+            start: 1.0
+            final: 0.0
+            scheme: step
+            warmup_fraction: 0.0
+            hold_fraction: 0.5
+            warmup_mode: zero
+          mask_mode: arc
+          mask_domain: image_plane
+          arc_mask_type: default_arc
+          max_compactness_arcsec: 0.3
+          arc_weight_mode: mask
+          detach_arc_weights: true
+          source_floor: 0.0
+          loss_type: hinge_l2
+
+        - name: lens_light_arc_clump_suppression
+          diagnostic_id: clump_arc
+          weight: 10000.0
+          target_variables: [lens_light]
+          stage_weight:
+            daps: 1.0
+            pnpdm: 0.0
+          schedule:
+            start: 1.0
+            final: 0.0
+            scheme: cosine
+            warmup_fraction: 0.0
+            hold_fraction: 0.9
+            warmup_mode: zero
+          mask_mode: arc
+          mask_domain: image_plane
+          arc_mask_type: synthetic_lensed_source_arc
+          # Keep the canonical source-arc mask complete (including central arcs)
+          # for amplitude fitting and source/kappa likelihood routing.  The
+          # 8-pixel protected host-light core belongs specifically to this
+          # lens-light regularizer target.
+          arc_mask_exclude_type: annulus_pixel
+          arc_mask_exclude_center_mode: observation_center
+          arc_mask_exclude_center_x: null
+          arc_mask_exclude_center_y: null
+          arc_mask_exclude_inner_radius_pixels: 0
+          arc_mask_exclude_outer_radius_pixels: ${task.operator.foreground_mask_policy.core_radius_pixels}
+          arc_mask_exclude_inner_radius_arcsec: null
+          arc_mask_exclude_outer_radius_arcsec: null
+          baseline_mask_mode: arc
+          baseline_mask_domain: image_plane
+          # Estimate the radial profile from the canonical non-arc baseline,
+          # admitting the same protected light core excluded from this target
+          # as an inner reference anchor (no independent radius/centre).
+          baseline_arc_mask_type: synthetic_lensed_source_baseline
+          baseline_inner_support_mode: target_excluded_core
+          mode: radial_bin_excess
+          residual_mode: clump
+          radial_bins: 64
+          baseline_profile_mode: radial_bin_mean
+          baseline_reference: lens_light
+          shared_baseline_profile_id: lens_light_full_field
+          baseline_empty_bin_policy: log_linear_interp
+          baseline_quantile: 0.75
+          baseline_smooth_sigma_bins: 0.0
+          baseline_monotonic_projection: none
+          baseline_fit_r0_pixels: 1.0
+          baseline_fit_min_radius_pixels: null
+          baseline_fit_min_radius_arcsec: null
+          baseline_fit_max_radius_pixels: null
+          baseline_fit_exclude_radius_mode: none
+          baseline_fit_exclude_radius_ranges_pixels: []
+          baseline_fit_exclude_target_mask_margin_pixels: 0.0
+          radial_geometry: elliptical_mge_profile
+          ellipse_axis_ratio: null
+          ellipse_position_angle_deg: 0.0
+          ellipse_min_axis_ratio: 0.2
+          ellipse_mge_profile_inner_radius_pixels: 12.0
+          ellipse_mge_profile_num_gaussians: 8
+          ellipse_mge_profile_sigma_min_pixels: 1.0
+          ellipse_mge_profile_sigma_max_pixels: null
+          ellipse_mge_profile_center_half_width_pixels: 1.0
+          ellipse_mge_profile_axis_ratio_min: 0.2
+          ellipse_mge_profile_cache: true
+          ellipse_moments_source: host_lens_light
+          ellipse_moments_cache: true
+          ellipse_print_moments: true
+          ellipse_save_diagnostic: true
+          mask_save_diagnostic: true
+          diagnostic_central_exclusion_radius_pixels: ${task.operator.foreground_mask_policy.core_radius_pixels}
+          diagnostic_central_exclusion_radius_arcsec: null
+          use_amplitude_scaled_lens_light: true
+          lens_light_floor: 0.0
+          detach_baseline: true
+          margin_value: 0.0
+          margin_fraction: 0.05
+          normalize_by: none
+          loss_type: l2
+          center_mode: observation_center
+
+        - name: lens_light_arc_clump_suppression
+          diagnostic_id: hole_arc
+          weight: 10000.0
+          target_variables: [lens_light]
+          stage_weight:
+            daps: 1.0
+            pnpdm: 0.0
+          schedule:
+            start: 1.0
+            final: 0.0
+            scheme: cosine
+            warmup_fraction: 0.0
+            hold_fraction: 0.9
+            warmup_mode: zero
+          mask_mode: arc
+          mask_domain: image_plane
+          # Synthetic ring is the mock analogue of the observation's
+          # system-specific non-central annulus.
+          arc_mask_type: synthetic_lensed_source_ring
+          arc_mask_exclude_type: annulus_pixel
+          arc_mask_exclude_center_mode: observation_center
+          arc_mask_exclude_center_x: null
+          arc_mask_exclude_center_y: null
+          arc_mask_exclude_inner_radius_pixels: 0
+          arc_mask_exclude_outer_radius_pixels: ${task.operator.foreground_mask_policy.core_radius_pixels}
+          arc_mask_exclude_inner_radius_arcsec: null
+          arc_mask_exclude_outer_radius_arcsec: null
+          baseline_mask_mode: arc
+          baseline_mask_domain: image_plane
+          # Estimate the radial profile from the canonical non-arc baseline,
+          # admitting the same protected light core excluded from this target
+          # as an inner reference anchor (no independent radius/centre).
+          baseline_arc_mask_type: synthetic_lensed_source_baseline
+          baseline_inner_support_mode: target_excluded_core
+          mode: radial_bin_excess
+          residual_mode: hole
+          hole_loss_type: l2
+          hole_weight: 1.0
+          radial_bins: 64
+          baseline_profile_mode: radial_bin_mean
+          baseline_reference: lens_light
+          shared_baseline_profile_id: lens_light_full_field
+          baseline_empty_bin_policy: log_linear_interp
+          baseline_quantile: 0.75
+          baseline_smooth_sigma_bins: 0.0
+          baseline_monotonic_projection: none
+          baseline_fit_r0_pixels: 1.0
+          baseline_fit_min_radius_pixels: null
+          baseline_fit_min_radius_arcsec: null
+          baseline_fit_max_radius_pixels: null
+          baseline_fit_exclude_radius_mode: none
+          baseline_fit_exclude_radius_ranges_pixels: []
+          baseline_fit_exclude_target_mask_margin_pixels: 0.0
+          radial_geometry: elliptical_mge_profile
+          ellipse_axis_ratio: null
+          ellipse_position_angle_deg: 0.0
+          ellipse_min_axis_ratio: 0.2
+          ellipse_mge_profile_inner_radius_pixels: 12.0
+          ellipse_mge_profile_num_gaussians: 8
+          ellipse_mge_profile_sigma_min_pixels: 1.0
+          ellipse_mge_profile_sigma_max_pixels: null
+          ellipse_mge_profile_center_half_width_pixels: 1.0
+          ellipse_mge_profile_axis_ratio_min: 0.2
+          ellipse_mge_profile_cache: true
+          ellipse_moments_source: host_lens_light
+          ellipse_moments_cache: true
+          ellipse_print_moments: true
+          ellipse_save_diagnostic: true
+          mask_save_diagnostic: true
+          diagnostic_central_exclusion_radius_pixels: ${task.operator.foreground_mask_policy.core_radius_pixels}
+          diagnostic_central_exclusion_radius_arcsec: null
+          use_amplitude_scaled_lens_light: true
+          lens_light_floor: 0.0
+          detach_baseline: true
+          margin_value: 0.0
+          margin_fraction: 0.05
+          normalize_by: none
+          loss_type: l2
+          center_mode: observation_center
+
+  # DAPS MCMC and per-latent likelihood weighting: tau=1 because the per-pixel
+  # physical sigma map is already inside gaussian_varmap.
+  pixel:
+    mcmc_sampler_config:
+      gradient_balance_diagnostics:
+        mode: "off"
+      individual_regularizer_gradient_diagnostics:
+        enabled: false
+        inner_step_sampling: five_point
+      num_steps: 400
+      source_likelihood_freeze_until_fraction: 0.0
+      lens_light_likelihood_freeze_until_fraction: 0.0
+      lr: 1.0e-5
+      lr_source: null
+      lr_conv: null
+      lr_light: 1.0e-5
+      amp_lr_precondition: true
+      amp_lr_power: 1.0
+      amp_lr_reference: 1.0
+      amp_lr_min_factor: 1.0e-4
+      amp_lr_max_factor: 1.0
+      amp_lr_apply_source: true
+      amp_lr_apply_lens_light: true
+      amp_lr_apply_convergence: false
+      lr_source_start_factor: 1.0
+      lr_source_final_factor: 1.0
+      lr_source_scheme: constant
+      lr_source_delay_fraction: 0.0
+      lr_conv_start_factor: 1.0
+      lr_conv_final_factor: 1.0
+      lr_conv_scheme: constant
+      lr_conv_delay_fraction: 0.0
+      lr_light_start_factor: 1.0
+      lr_light_final_factor: 1.0
+      lr_light_scheme: constant
+      lr_light_delay_fraction: 0.0
+      lens_light_mask_downweight_start: 0.005
+      lens_light_mask_downweight_final: 1.0
+      lens_light_mask_downweight_scheme: cosine
+      lens_light_mask_downweight_delay_fraction: 0.3
+      tau: 1.0
+      lr_min_ratio: 0.01
+      mc_algo: langevin
+      prior_solver: gaussian
+      update_mode: jacobi
+      include_xt_term: true
+      include_prior_term: true
+      tau_source_start: 1.0
+      tau_source_final: 1.0
+      tau_source_scheme: linear
+      tau_conv_start: 1.0
+      tau_conv_final: 1.0
+      tau_conv_scheme: linear
+      tau_light_start: 1.0
+      tau_light_final: 1.0
+      tau_light_scheme: linear
+      use_lr_scheduler: true
+      prior_anchor_scale_source: 1.0
+      prior_anchor_scale_convergence: 1.0
+      prior_anchor_scale_lens_light: 1.0
+
+  pnpdm:
+    mcmc_sampler_config:
+      gradient_balance_diagnostics:
+        mode: "off"
+      individual_regularizer_gradient_diagnostics:
+        enabled: false
+        inner_step_sampling: five_point
+      num_steps: 400
+      source_likelihood_freeze_until_fraction: 0.0
+      lens_light_likelihood_freeze_until_fraction: 0.0
+      lr: 1.0e-6
+      lr_source: 1.0e-6
+      lr_conv: 1.0e-6
+      lr_light: 1.0e-6
+      amp_lr_precondition: true
+      amp_lr_power: 1.0
+      amp_lr_reference: 1.0
+      amp_lr_min_factor: 1.0e-4
+      amp_lr_max_factor: 1.0
+      amp_lr_apply_source: true
+      amp_lr_apply_lens_light: true
+      amp_lr_apply_convergence: false
+      lr_source_start_factor: 1.0
+      lr_source_final_factor: 1.0
+      lr_source_scheme: constant
+      lr_source_delay_fraction: 0.0
+      lr_conv_start_factor: 1.0
+      lr_conv_final_factor: 1.0
+      lr_conv_scheme: constant
+      lr_conv_delay_fraction: 0.0
+      lr_light_start_factor: 1.0
+      lr_light_final_factor: 1.0
+      lr_light_scheme: constant
+      lr_light_delay_fraction: 0.0
+      lens_light_mask_downweight_start: null
+      lens_light_mask_downweight_final: null
+      lens_light_mask_downweight_scheme: linear
+      lens_light_mask_downweight_delay_fraction: 0.0
+      tau: 1.0
+      use_lr_scheduler: false
+      lr_min_ratio: 0.01
+      update_mode: jacobi
+      tau_source: 1.0
+      tau_conv: 1.0
+      tau_light: 1.0
+      tau_source_start: 1.0
+      tau_source_final: 1.0
+      tau_source_scheme: linear
+      tau_conv_start: 1.0
+      tau_conv_final: 1.0
+      tau_conv_scheme: linear
+      tau_light_start: 1.0
+      tau_light_final: 1.0
+      tau_light_scheme: linear
+
+sampler:
+  sampling_mode: Both
+  annealing_scheduler_config:
+    name: edm
+    num_steps: 250
+    sigma_max: 10.0
+    sigma_min: 0.015
+    timestep: poly-7
+  diffusion_scheduler_config:
+    name: edm
+    num_steps: 8
+    sigma_min: 0.01
+    timestep: poly-7
+    terminal_projection: none
+  prior_polish_config:
+    mode: pfode
+    latents: [source, lens_light]
+    apply_sigma_max: 10.0
+    apply_start_fraction: 0.0
+    apply_end_fraction: 1.0
+    rho: 0.03
+    rho_source: 0.03
+    rho_convergence: 0.03
+    rho_lens_light: 0.03
+    rho_lens: 0.03
+    blend: 0.0
+    blend_source: 1.0
+    blend_convergence: 0.0
+    blend_lens_light: 1.0
+    noise_scale: 0.0
+    pfode_steps: 2
+    verbose: false
+  pnpdm_annealing_scheduler_config:
+    num_steps: 100
+    rho_type: exponential
+    rho: 0.3
+    rho_decay_rate: 0.9
+    rho_min: 0.015
+  pnpdm_diffusion_scheduler_config:
+    mode: edm
+    common_kwargs:
+      num_steps: 40
+      sigma_min: null
+      sigma_max: null
+      alpha: 1
+      S_churn: 0
+      S_min: 0
+      S_max: .inf
+      S_noise: 1
+    vp_kwargs:
+      solver: euler
+      discretization: vp
+      schedule: vp
+      scaling: vp
+      epsilon_s: 1.0e-3
+    ve_kwargs:
+      solver: euler
+      discretization: ve
+      schedule: ve
+      scaling: none
+    iddpm_kwargs:
+      solver: euler
+      discretization: iddpm
+      schedule: linear
+      scaling: none
+      C_1: 0.001
+      C_2: 0.008
+      M: 1000
+    edm_kwargs:
+      solver: euler
+      discretization: edm
+      schedule: linear
+      scaling: none
+      rho: 7
+  pnpdm_update_config:
+    prior_update_mode: full
+    prior_blend_source: 1.0
+    prior_blend_lens: 1.0
+    denoiser_rho_mode: shared
+    denoiser_rho_type: exponential
+    denoiser_rho: 0.3
+    denoiser_rho_decay_rate: 0.9
+    denoiser_rho_min: 0.015
+    lens_light_freeze_mode: start
+    lens_light_freeze_after_iterations: null
+    lens_light_freeze_snapshot: prior_x
+    lens_light_freeze_center_update_mode: likelihood_only
+    lens_light_freeze_center_radius_pixels: 4

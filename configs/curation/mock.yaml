@@ -1,0 +1,411 @@
+# Drafted from visual inspection of the 84 offset-flagged HDF5 rows.
+# Must preview actual post-curation centres against HDF5 before certified precompute.
+# MGE fit, amplitude and arc-specific quality are NOT accepted here.
+schema_version: 2
+dataset:
+  name: test_camera_complete_random_subhalo_resplit_seed42
+  expected_kappa_rows: 1488
+  note: "Raw \u03BA and clean lens-light visual curation of the 84 flagged rows from the seed-42 test population.\
+    \ Only mass_light_offset acceptance is decided from raw images; MGE fit warnings remain subject to precompute\
+    \ audit."
+mass_center:
+  entries:
+  - scope: kappa_stream
+    kappa_stream_index: 192
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 315350/v0, HDF5 row 192. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 193
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 315350/v0, HDF5 row 193. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 194
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 315350/v0, HDF5 row 194. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 195
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 315350/v0, HDF5 row 195. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 198
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 315350/v1, HDF5 row 198. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 200
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 315350/v2, HDF5 row 200. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 202
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 315350/v2, HDF5 row 202. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 528
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v0, HDF5 row 528. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 530
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v0, HDF5 row 530. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 531
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v0, HDF5 row 531. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 534
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v1, HDF5 row 534. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 535
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v1, HDF5 row 535. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 536
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v2, HDF5 row 536. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 537
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v2, HDF5 row 537. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 539
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v2, HDF5 row 539. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 540
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v3, HDF5 row 540. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 541
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v3, HDF5 row 541. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 543
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 396106/v3, HDF5 row 543. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 656
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 403798/v0, HDF5 row 656. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 757
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 414128/v1, HDF5 row 757. In the double-knot main galaxy, the selected compact\
+      \ eastern \u03BA peak is not the dominant extended mass core. Exclude the first bounded \u03BA peak and resolve\
+      \ centre on the remaining main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 841
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 427327/v2, HDF5 row 841. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+  - scope: kappa_stream
+    kappa_stream_index: 1051
+    status: approved
+    action: exclude_first_peak
+    radius_pixels: 4.0
+    note: "Raw-map visual review: subhalo 441097/v2, HDF5 row 1051. A clear off-host peak is selected instead of the\
+      \ main extended convergence host. Exclude the first bounded \u03BA peak and resolve centre on the remaining\
+      \ main-halo structure."
+light_center:
+  entries:
+  - scope: lens_light_stream
+    lens_light_stream_index: 138
+    status: approved
+    action: explicit_center
+    center_yx:
+    - 57
+    - 72
+    image_shape_hw:
+    - 128
+    - 128
+    excluded_regions:
+    - center_yx:
+      - 71
+      - 57
+      radius_pixels: 5.0
+    note: "Raw-map visual review of 274919/v2 row 138: default light-centre peak [71,57] is a separate faint compact\
+      \ source. Place centre [57,72] on the main extended stellar host, co-spatial with central \u03BA structure;\
+      \ mask the compact source for MGE fitting. Coordinates inferred from the marked 128x128 PNG and require a pixel-map\
+      \ preview on the source HDF5 before READY."
+  - scope: lens_light_stream
+    lens_light_stream_index: 757
+    status: approved
+    action: explicit_center
+    center_yx: [56, 60]
+    note: >-
+      Reviewed precompute samples 757, 2245 and 3733, all using
+      subhalo 414128 camera v1 and exact lens-light stream row 757.
+      The automatic light centre [65, 62] selects the lower compact
+      stellar knot, whereas [56, 60] follows the brighter main host
+      concentration and the separately reviewed main-halo mass centre.
+      Preserve the existing kappa peak exclusion at row 757. Do not
+      suppress MGE fit or mass-light offset checks; regenerate and
+      inspect both MGE fits during the next precompute audit.
+regularizer_mge:
+  entries: []
+amplitude_mge:
+  entries: []
+audit_acceptance:
+  entries:
+  - scope: family
+    subhalo_id: 209106
+    camera: v3
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: broad kappa halo remains centred on the selected mass reference while the bright stellar component is offset
+      by about 7.3 px; preserve the mass centre for ER/mass geometry
+  - scope: family
+    subhalo_id: 274919
+    camera: v0
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: 'Raw-map visual review across all four augmented rows: Single elongated stellar and convergence host; both
+      selected centres lie on the same body across all four augmentations. Accept only the physical mass/light centre-offset
+      component; not MGE fit warnings.'
+  - scope: family
+    subhalo_id: 381205
+    camera: v0
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: "Raw-map visual review across all four augmented rows: One extended central \u03BA/light galaxy; slight\
+      \ photometric and mass peaks differ within the shared host. Accept only the physical mass/light centre-offset\
+      \ component; not MGE fit warnings."
+  - scope: family
+    subhalo_id: 381205
+    camera: v1
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: 'Raw-map visual review across all four augmented rows: One clumpy round stellar host within the main convergence
+      halo; no unrelated companion-centre selection. Accept only the physical mass/light centre-offset component;
+      not MGE fit warnings.'
+  - scope: family
+    subhalo_id: 414128
+    camera: v0
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: 'Raw-map visual review across all four augmented rows: Elongated clumpy host with separate central knots;
+      both anchors remain on its main extended structure rather than on isolated companions. Accept only the physical
+      mass/light centre-offset component; not MGE fit warnings.'
+  - scope: family
+    subhalo_id: 414224
+    camera: v1
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: 'Raw-map visual review across all four augmented rows: Extended edge-on structure with distinct central
+      peaks along a single continuous host; neither anchor is on a detached companion. Accept only the physical mass/light
+      centre-offset component; not MGE fit warnings.'
+  - scope: family
+    subhalo_id: 446984
+    camera: v1
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: 'Raw-map visual review across all four augmented rows: One round/clumpy host in both maps; mild persistent
+      centre displacement has no separate halo core. Accept only the physical mass/light centre-offset component;
+      not MGE fit warnings.'
+  - scope: family
+    subhalo_id: 446984
+    camera: v3
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: 'Raw-map visual review across all four augmented rows: One central elongated host in both maps with mild
+      central peak displacement. Accept only the physical mass/light centre-offset component; not MGE fit warnings.'
+  - scope: family
+    subhalo_id: 447999
+    camera: v0
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: "Raw-map visual review across all four augmented rows: One concentrated central \u03BA/light body; both\
+      \ centres remain within the same host. Accept only the physical mass/light centre-offset component; not MGE\
+      \ fit warnings."
+  - scope: family
+    subhalo_id: 449557
+    camera: v0
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: 'Raw-map visual review across all four augmented rows: One smooth elongated galaxy with different central
+      peaks inside a common convergence halo. Accept only the physical mass/light centre-offset component; not MGE
+      fit warnings.'
+  - scope: family
+    subhalo_id: 449557
+    camera: v2
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: 'Raw-map visual review across all four augmented rows: One elongated stellar/convergence host; both selected
+      peaks lie in the connected main galaxy. Accept only the physical mass/light centre-offset component; not MGE
+      fit warnings.'
+  - scope: family
+    subhalo_id: 449557
+    camera: v3
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: "Raw-map visual review across all four augmented rows: Single central round galaxy with mildly displaced\
+      \ stellar and \u03BA maxima. Accept only the physical mass/light centre-offset component; not MGE fit warnings."
+  - scope: family
+    subhalo_id: 449928
+    camera: v0
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: 'Raw-map visual review across all four augmented rows: One coherent edge-on galaxy; selected centres follow
+      different luminous/mass peaks along its main length. Accept only the physical mass/light centre-offset component;
+      not MGE fit warnings.'
+  - scope: family
+    subhalo_id: 449928
+    camera: v1
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: "Raw-map visual review across all four augmented rows: One clumpy near-round stellar galaxy and one broad\
+      \ \u03BA halo; slight centre displacement stays within host. Accept only the physical mass/light centre-offset\
+      \ component; not MGE fit warnings."
+  - scope: kappa_stream
+    kappa_stream_index: 756
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: "Raw-map visual review of row 756, subhalo 414128/v1. Elongated clumpy host; remaining rows retain centres\
+      \ on its extended \u03BA/light structure, excluding the separately repaired \u03BA peak at row 757. Exact-row\
+      \ acceptance avoids applying this offset decision to sibling rows."
+  - scope: kappa_stream
+    kappa_stream_index: 758
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: "Raw-map visual review of row 758, subhalo 414128/v1. Elongated clumpy host; remaining rows retain centres\
+      \ on its extended \u03BA/light structure, excluding the separately repaired \u03BA peak at row 757. Exact-row\
+      \ acceptance avoids applying this offset decision to sibling rows."
+  - scope: kappa_stream
+    kappa_stream_index: 759
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: "Raw-map visual review of row 759, subhalo 414128/v1. Elongated clumpy host; remaining rows retain centres\
+      \ on its extended \u03BA/light structure, excluding the separately repaired \u03BA peak at row 757. Exact-row\
+      \ acceptance avoids applying this offset decision to sibling rows."
+  - scope: kappa_stream
+    kappa_stream_index: 766
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: Raw-map visual review of row 766, subhalo 414128/v3. Extended, multi-knot horizontal/vertical host; selected
+      centres lie on the same structure rather than isolated secondary galaxies. Exact-row acceptance avoids applying
+      this offset decision to sibling rows.
+  - scope: kappa_stream
+    kappa_stream_index: 767
+    status: approved
+    action: accept
+    components:
+    - mass_light_offset
+    note: Raw-map visual review of row 767, subhalo 414128/v3. Extended, multi-knot horizontal/vertical host; selected
+      centres lie on the same structure rather than isolated secondary galaxies. Exact-row acceptance avoids applying
+      this offset decision to sibling rows.

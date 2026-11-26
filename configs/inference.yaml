@@ -1,0 +1,912 @@
+gpu: 0
+run_output:
+  mode: full
+  checkpoint:
+    enabled: false
+    resume: false
+    finalize_only: false
+    incompatible_policy: error
+diagnostics:
+  render_policy: deferred
+  sample_limit_per_chunk: 4
+run_execution:
+  stage_batch_size:
+    daps: null
+    pnpdm: null
+  sample_chunk_child: false
+  parallel:
+    enabled: false
+    backend: torchrun
+    shard_axis: runs_first
+    cleanup_shards: false
+wandb: false
+artifacts:
+  sample_previews: false
+  per_sample_final: false
+trajectory:
+  record: false
+  gradients:
+    mode: full
+    outer_sampling: all
+  save_raw: false
+  save_video: false
+  video_allband_only: true
+verbose: true
+show_eval: false
+eval_fid: false
+eval_fn_list:
+- psnr
+- ssim
+task_group:
+- pixel
+- pnpdm
+project_name: Strong_lensing
+seed: 42
+start_idx: 0
+mock_measurement_selection:
+  enabled: true
+  minimum_lensed_source_components: 2
+  accept_connected_arcs: true
+  minimum_arc_coverage_deg: 180.0
+  minimum_arc_annular_flux_fraction: 0.8
+  minimum_arc_dominant_flux_fraction: 0.8
+  maximum_arc_radial_scatter_fraction: 0.35
+  arc_radial_min_er: 0.5
+  arc_radial_max_er: 1.5
+  component_smoothing_sigma_pix: 1.0
+  component_threshold_fraction_of_peak: 0.05
+  max_source_attempts_per_lens: 16
+  max_lens_replacements: 4
+  global_sample_count: null
+mock_randomness: {}
+mge_cache:
+  generation_revision: 0
+  policy: prefer
+  lookup: content
+mock_noise:
+  background_sigma: 0.008
+  background_sigma_min: 0.007
+  background_sigma_max: 0.01
+  signal_variance_coefficient_value: 0.00045
+  signal_variance_coefficient_min: 0.00035
+  signal_variance_coefficient_max: 0.00055
+  peak_sigma_mode: fixed
+  peak_sigma_value: 0.02
+  peak_sigma_min: 0.015
+  peak_sigma_max: 0.025
+  intensity_clip: 0.5
+  variance_floor: 1.0e-12
+reproducibility:
+  cudnn_deterministic: true
+  cudnn_benchmark: true
+  inference_randomness:
+    policy: stage_keyed_v1
+inference_mode: joint
+observation_likelihood:
+  mode: gaussian_varmap
+  model_variance:
+    fixed_variance_source: infer_from_total
+    exposure_time_s: null
+    noise_correlation_factor: null
+    fixed_variance_value: null
+    variance_floor: 1.0e-12
+    negative_fixed_variance_tolerance: 1.0e-12
+prior:
+  mode: coupled
+  hybrid_weights:
+    coupled: 1.0
+    convergence: 1.0
+    lens_light: 1.0
+skip_first_diffusion: false
+src_init_path: data/init/gaussian6.npy
+conv_init_path: data/init/sie_arcsinh1.5.npy
+light_init_path: null
+add_bright_spot: false
+er_thresh: 0.5
+er_guard_steps: -1
+extra_diffusion_steps: 0
+extra_diffusion_sigma: 0.05
+extra_add_noise: true
+daps_handoff:
+  load_root: null
+  save: true
+  include_trajectory: false
+  source_override:
+    mode: none
+runtime_profiling:
+  enabled: true
+  detail_sample_every: 100
+  regularizer_breakdown: true
+  live_progress: false
+amplitude_init_sweeps:
+  source:
+    enabled: false
+    mode: cycle
+  lens_light:
+    enabled: false
+    mode: cycle
+    values: []
+production:
+  enabled: true
+  system_info:
+    system_id: null
+    sources:
+    - type: observation_fits
+    - type: catalog
+      path: data/metadata/slacs_gold_physical_redshifts.txt
+  cosmology:
+    h0_km_s_mpc: 67.74
+    omega_m: 0.3089
+  kappa_prior_reference:
+    lens_redshift: 0.5
+    source_redshift: 1.5
+  mode_review:
+    max_er_modes: 4
+    minimum_mode_size: 3
+    minimum_silhouette: 0.45
+    minimum_er_gap_iqr: 0.75
+    minimum_auto_quality_fraction: 0.7
+    minimum_auto_primary_er_fraction: 0.7
+    minimum_primary_mode_samples: 5
+    gallery_size: 5
+    gallery_er_weight: 4.0
+  critical_curve:
+    enabled: true
+    require_enclosing_center: true
+    reject_boundary_touching: true
+    boundary_margin_pixels: 1.0
+  qc:
+    mode_collection_size: 5
+    fractional_support_floor: 0.001
+  epl:
+    fit_radius_re:
+    - 0.5
+    - 1.5
+    window_comparison:
+      enabled: true
+      windows:
+      - id: reference
+        radius_re:
+        - 0.5
+        - 1.5
+        inner_rule: relative
+      - id: adaptive
+        radius_re:
+        - 0.5
+        - 1.5
+        inner_rule: adaptive
+        inner_floor_arcsec: 0.4
+        inner_cap_arcsec: 0.8
+        inner_max_re: 0.8
+    max_center_offset_re: 0.5
+    center_bound_review_fraction: 0.9
+    implied_re_fraction_review: 0.1
+  isodensity_structure:
+    enabled: true
+    target_radii_re:
+    - 0.2
+    - 0.3
+    - 0.4
+    - 0.6
+    - 0.8
+    - 1.0
+    - 1.2
+    - 1.4
+    - 1.6
+    - 1.8
+    - 2.0
+    - 2.2
+    max_center_offset_re: 0.25
+    minimum_contour_points: 12
+    arc_azimuth_bins: 72
+    arc_support_half_width_re: 0.1
+  central_image:
+    enabled: true
+    aperture_radius_arcsec: 0.2
+    exclude_arc_mask: true
+    post_psf_diagnostic: true
+    peak_ratio_threshold: 0.01
+  subhalo_screen:
+    enabled: true
+    mode_scope: all_er_modes
+    save_figures: true
+    min_mode_samples: 10
+    epl_fit_radius_re:
+    - 0.5
+    - 1.5
+    epl_center_free: false
+    epl_screen_match_einstein_radius: true
+    epl_success_fraction_review: 0.9
+    epl_mismatch_log_rms_review: 0.18
+    epl_mismatch_log_rms_fail: 0.3
+    epl_er_fractional_mismatch_review: 0.08
+    epl_er_fractional_mismatch_fail: 0.15
+    low_order_angular_max_m: 4
+    low_order_angular_power_review: 0.55
+    low_order_angular_power_fail: 0.75
+    smooth_sigma_pix: 1.0
+    maximum_filter_size_pix: 5
+    candidate_min_separation_pix: 4.0
+    max_candidates_per_mode: 3
+    aperture_radius_pix: 3.0
+    local_peak_search_radius_pix: 5.0
+    localization_r68_pix_review: 2.5
+    localization_r68_pix_fail: 4.0
+    local_component_threshold_fraction: 0.5
+    component_equivalent_radius_pix_review: 4.0
+    component_equivalent_radius_pix_fail: 6.0
+    component_elongation_review: 3.0
+    component_elongation_fail: 5.0
+    arc_dilation_pix: 3
+    er_core_range:
+    - 0.7
+    - 1.3
+    er_extended_range:
+    - 0.5
+    - 1.5
+    search_r_over_re_range:
+    - 0.25
+    - 2.0
+    candidate_search_requires_extended_support: true
+    positive_fraction_possible: 0.8
+    positive_fraction_borderline: 0.65
+    same_radius_percentile_possible: 0.95
+    same_radius_percentile_borderline: 0.85
+    robust_spatial_score_possible: 2.0
+    robust_spatial_score_borderline: 1.0
+    local_peak_presence_possible: 0.7
+    light_positive_fraction_flag: 0.75
+    light_same_radius_percentile_flag: 0.9
+    light_peak_offset_pix_flag: 2.0
+    lens_light_source_stealing_review: 0.15
+    lens_light_source_stealing_fail: 0.35
+    light_source_corr_review: 0.6
+    light_local_stealing_review: 0.35
+    light_local_stealing_fail: 0.6
+    light_data_ownership_review: 0.35
+    light_data_ownership_fail: 0.6
+    light_source_deficit_corr_review: 0.6
+    light_source_deficit_corr_fail: 0.85
+    light_arc_elongation_review: 2.0
+    light_tangential_alignment_deg_review: 30.0
+    kappa_light_spearman_review: 0.45
+    kappa_light_spearman_fail: 0.7
+    kappa_light_joint_positive_review: 0.75
+    kappa_light_joint_positive_fail: 0.9
+    n_same_radius_controls: 96
+  radial_mass_structure:
+    enabled: true
+    radius_range_re:
+    - 0.2
+    - 2.2
+    annulus_width_re: 0.2
+    slope_window_re: 0.4
+    min_shape_pixels: 24
+    min_slope_bins: 4
+    summary_regions:
+      inner:
+      - 0.2
+      - 0.5
+      einstein:
+      - 0.8
+      - 1.2
+      outer:
+      - 1.5
+      - 2.0
+mock_powerlaw:
+  enabled: false
+  candidate_id: null
+  per_run_figures: false
+data:
+  bands:
+  - i
+  load_lens_light: together
+task:
+  operator:
+    name: strong_lensing_multi
+    bands:
+    - i
+    video_bands: null
+    regularizer_channel_reduce: sum
+    src_pixels: 128
+    kappa_pixels: 128
+    lens_light_pixels: 128
+    render_grid_mode: measurement
+    method: fft
+    tukey_alpha: 0.0
+    psf_cutout_size: 19
+    psf_fwhm_min: 0.06
+    psf_fwhm_max: 0.3
+    psf_fwhm_mean: 0.08
+    psf_fwhm_std: 0.05
+    source_gt_amp_value: 1.0
+    source_gt_amp_min: 1.0
+    lens_light_gt_amp_value: 20.0
+    amplitudes:
+      fitting:
+        update_mode: least_squares
+        eps: 1.0e-12
+        ridge: 1.0e-06
+        region_normalization: inverse_variance_weight_sum
+        source_region_weight: 1.0
+        lens_light_region_weight: 1.0
+        joint_fit_mask:
+          mode: full
+          arc_mask: null
+      source:
+        mode: fit
+        parameterization: shared_scalar
+        init: {}
+        fixed: true
+        unfreeze_after: null
+        bounds:
+          mode: absolute
+        damping: 0.1
+        lr: 0.001
+        fit_mask:
+          mode: arc
+          arc_mask:
+            center_mode: null
+            center_x: null
+            center_y: null
+            center_search_radius_pixels: null
+            center_search_radius_arcsec: null
+            inner_radius_pixels: null
+            outer_radius_pixels: null
+            inner_radius_arcsec: null
+            outer_radius_arcsec: null
+            inner_er_ratio: null
+            outer_er_ratio: null
+            er_source: null
+            ring_min_radius_pixels: null
+            ring_min_radius_arcsec: null
+            pixels_min_radius_pixels: null
+            pixels_min_radius_arcsec: null
+            pixels_min_radius_er_ratio: null
+        stage_policy:
+          daps:
+            initial_value: config
+            fit_policy: scheduled
+            release_fraction: 0.5
+          pnpdm:
+            initial_value: previous_stage
+            fit_policy: fit
+      lens_light:
+        fit_target_mode: observation
+        mode: fit
+        parameterization: shared_scalar
+        init:
+          mode: mge
+        mge:
+          fit_radius_pixels: 4.0
+          num_gaussians: 8
+          sigma_min_pixels: 1.0
+          sigma_max_pixels: null
+          center_half_width_pixels: 0.5
+          axis_ratio_min: 0.2
+          amplitude_reference_max_scale: 1.5
+        fixed: true
+        unfreeze_after: null
+        bounds:
+          mode: mge_relative
+          upper_factor: 1.2
+          measurement_upper_floor_factor: 2.0
+        damping: 0.1
+        lr: 0.001
+        fit_mask:
+          mode: arc
+          arc_mask:
+            type: annulus_pixel
+            center_mode: observation_center
+            center_x: null
+            center_y: null
+            center_search_radius_arcsec: null
+            path: null
+            inner_radius_pixels: 0
+            outer_radius_pixels: 4
+            inner_radius_arcsec: null
+            outer_radius_arcsec: null
+            inner_er_ratio: null
+            outer_er_ratio: null
+            er_source: null
+            ring_min_radius_pixels: null
+            ring_min_radius_arcsec: null
+            pixels_min_radius_pixels: null
+            pixels_min_radius_arcsec: null
+            pixels_min_radius_er_ratio: null
+        stage_policy:
+          daps:
+            initial_value: config
+            fit_policy: frozen
+          pnpdm:
+            initial_value: previous_stage
+            fit_policy: frozen
+    use_variable_gradient_masks: true
+    source_gradient_mask: null
+    convergence_gradient_mask: null
+    lens_light_gradient_mask: null
+    source_mask_type: center_circle
+    source_mask_downweight: 0.0
+    source_mask_pixel_radius: null
+    source_mask_radius_arcsec: 0.2
+    source_mask_center_mode: observation_center
+    source_mask_center_x: null
+    source_mask_center_y: null
+    source_mask_center_search_radius_arcsec: null
+    lens_light_mask_type: default_arc
+    lens_light_arc_downweight: 1.0
+    lens_light_mask_inner_er_ratio: null
+    lens_light_mask_outer_er_ratio: null
+    lens_light_mask_inner_pixel_radius: null
+    lens_light_mask_outer_pixel_radius: null
+    lens_light_mask_radius_er_ratio: null
+    lens_light_mask_pixel_radius: null
+    lens_light_mask_center_x: null
+    lens_light_mask_center_y: null
+    lens_light_mask_center_search_radius_arcsec: null
+    lens_light_mask_gt_er_pixel_radius: null
+    default_arc_mask_center_mode: null
+    default_arc_mask_center_x: null
+    default_arc_mask_center_y: null
+    default_arc_mask_center_search_radius_pixels: null
+    default_arc_mask_center_search_radius_arcsec: null
+    default_arc_mask_inner_radius_pixels: null
+    default_arc_mask_outer_radius_pixels: null
+    default_arc_mask_inner_radius_arcsec: null
+    default_arc_mask_outer_radius_arcsec: null
+    default_arc_mask_inner_er_ratio: null
+    default_arc_mask_outer_er_ratio: null
+    default_arc_mask_er_source: null
+    default_baseline_arc_mask_path: null
+    default_baseline_arc_mask_center_mode: null
+    default_baseline_arc_mask_center_x: null
+    default_baseline_arc_mask_center_y: null
+    default_baseline_arc_mask_center_search_radius_pixels: null
+    default_baseline_arc_mask_center_search_radius_arcsec: null
+    default_baseline_arc_mask_inner_radius_pixels: null
+    default_baseline_arc_mask_outer_radius_pixels: null
+    default_baseline_arc_mask_inner_radius_arcsec: null
+    default_baseline_arc_mask_outer_radius_arcsec: null
+    default_baseline_arc_mask_inner_er_ratio: null
+    default_baseline_arc_mask_outer_er_ratio: null
+    default_baseline_arc_mask_er_source: null
+    synthetic_lensed_source_masks:
+      threshold_mode: relative
+      relative_threshold: 0.03
+      dilation_pixels: 1
+      ring_inner_percentile: 5.0
+      ring_outer_percentile: 95.0
+      ring_margin_pixels: 3.0
+      baseline_arc_buffer_pixels: 2
+      minimum_selected_pixels: 5
+      insufficient_arc_policy: error
+      persist_bundle: true
+    regularizers:
+      source: []
+      kappa: []
+      lens_light: []
+    save_component_diagnostics: false
+    latent_mappings:
+      source:
+        domain: zero_centered_unit
+        compression_func: null
+        compression_factor: 1.0
+        clip_min: 0.0
+        clip_max: 1.0
+      convergence:
+        domain: compressed
+        compression_func: arcsinh
+        compression_factor: 1.0
+      lens_light:
+        domain: zero_centered_unit
+        compression_func: null
+        compression_factor: 1.0
+        clip_min: 0.0
+        clip_max: 1.0
+    foreground_mask_policy:
+      center_search:
+        exclude_arcs: true
+      amplitude_mge:
+        exclude_arcs: true
+      regularizer_inner_mge:
+        exclude_arcs: true
+      regularizer_outer_mge:
+        exclude_arcs: true
+        core_admission: 'off'
+    measurement_peak_mode: center_circle
+    measurement_peak_center_x: null
+    measurement_peak_center_y: null
+    measurement_peak_radius_pixels: 16.0
+    measurement_peak_radius_arcsec: null
+    measurement_peak_positive_only: true
+    measurement_peak_floor: 0.0
+    observation_center:
+      x: null
+      'y': null
+    source_mask_exclude_default_arc: true
+    convergence_center_gradient_mask:
+      radius_pixels: null
+    lens_light_center_gradient_mask:
+      mode: none
+      radius_pixels: null
+      radius_arcsec: null
+      weight: 1.0
+  external_source_light:
+    enabled: false
+    source: file
+    reference_amplitude:
+      mode: auto
+      value: null
+    path: null
+    format: auto
+    array_key: null
+    hdu: null
+    layout: auto
+    batch_policy: auto
+    grid:
+      mode: auto
+      fov_arcsec: null
+    result_run_id: 0
+    result_sampler_mode: auto
+    result_state: canonical
+    result_sample_indices: null
+  external_lens_light:
+    enabled: false
+    source: file
+    reference_amplitude:
+      mode: auto
+      value: null
+    path: null
+    format: auto
+    array_key: null
+    hdu: null
+    layout: auto
+    batch_policy: auto
+    grid:
+      mode: auto
+      fov_arcsec: null
+    result_run_id: 0
+    result_sampler_mode: auto
+    result_state: canonical
+    result_sample_indices: null
+  pixel:
+    mcmc_sampler_config:
+      individual_regularizer_gradient_diagnostics:
+        enabled: false
+        inner_step_sampling: five_point
+      num_steps: 400
+      source_likelihood_freeze_until_fraction: 0.0
+      lens_light_likelihood_freeze_until_fraction: 0.0
+      lr: 1.0e-05
+      lr_source: null
+      lr_conv: null
+      lr_light: 1.0e-05
+      amp_lr_precondition: true
+      amp_lr_power: 1.0
+      amp_lr_reference: 1.0
+      amp_lr_min_factor: 0.0001
+      amp_lr_max_factor: 1.0
+      amp_lr_apply_source: true
+      amp_lr_apply_lens_light: true
+      amp_lr_apply_convergence: false
+      lr_source_start_factor: 1.0
+      lr_source_final_factor: 1.0
+      lr_source_scheme: constant
+      lr_source_delay_fraction: 0.0
+      lr_conv_start_factor: 1.0
+      lr_conv_final_factor: 1.0
+      lr_conv_scheme: constant
+      lr_conv_delay_fraction: 0.0
+      lr_light_start_factor: 1.0
+      lr_light_final_factor: 1.0
+      lr_light_scheme: constant
+      lr_light_delay_fraction: 0.0
+      lens_light_mask_downweight_start: 0.005
+      lens_light_mask_downweight_final: 1.0
+      lens_light_mask_downweight_scheme: cosine
+      lens_light_mask_downweight_delay_fraction: 0.3
+      lr_min_ratio: 0.01
+      mc_algo: langevin
+      prior_solver: gaussian
+      update_mode: jacobi
+      include_xt_term: true
+      include_prior_term: true
+      tau_source_start: 1.0
+      tau_source_final: 1.0
+      tau_source_scheme: linear
+      tau_conv_start: 1.0
+      tau_conv_final: 1.0
+      tau_conv_scheme: linear
+      tau_light_start: 1.0
+      tau_light_final: 1.0
+      tau_light_scheme: linear
+      use_lr_scheduler: true
+      prior_anchor_scale_source: 1.0
+      prior_anchor_scale_convergence: 1.0
+      prior_anchor_scale_lens_light: 1.0
+      gradient_balance_diagnostics:
+        mode: 'off'
+  pixel_hmc:
+    mcmc_sampler_config:
+      num_steps: 400
+      lr: 1.0e-05
+      lr_source: null
+      lr_conv: null
+      lr_light: null
+      amp_lr_precondition: false
+      amp_lr_power: 2.0
+      amp_lr_reference: 1.0
+      amp_lr_min_factor: 0.0001
+      amp_lr_max_factor: 1.0
+      amp_lr_apply_source: true
+      amp_lr_apply_lens_light: true
+      amp_lr_apply_convergence: false
+      lr_source_start_factor: 1.0
+      lr_source_final_factor: 1.0
+      lr_source_scheme: constant
+      lr_source_delay_fraction: 0.0
+      lr_conv_start_factor: 1.0
+      lr_conv_final_factor: 1.0
+      lr_conv_scheme: constant
+      lr_conv_delay_fraction: 0.0
+      lr_light_start_factor: 1.0
+      lr_light_final_factor: 1.0
+      lr_light_scheme: constant
+      lr_light_delay_fraction: 0.0
+      lens_light_mask_downweight_start: null
+      lens_light_mask_downweight_final: null
+      lens_light_mask_downweight_scheme: linear
+      lens_light_mask_downweight_delay_fraction: 0.0
+      tau: 0.01
+      lr_min_ratio: 0.01
+      momentum: 0.8
+      mc_algo: hmc
+      prior_solver: gaussian
+      update_mode: jacobi
+      include_xt_term: true
+      include_prior_term: true
+  pnpdm:
+    mcmc_sampler_config:
+      individual_regularizer_gradient_diagnostics:
+        enabled: false
+        inner_step_sampling: five_point
+      num_steps: 400
+      source_likelihood_freeze_until_fraction: 0.0
+      lens_light_likelihood_freeze_until_fraction: 0.0
+      lr: 1.0e-06
+      lr_source: 1.0e-06
+      lr_conv: 1.0e-06
+      lr_light: 1.0e-06
+      amp_lr_precondition: true
+      amp_lr_power: 1.0
+      amp_lr_reference: 1.0
+      amp_lr_min_factor: 0.0001
+      amp_lr_max_factor: 1.0
+      amp_lr_apply_source: true
+      amp_lr_apply_lens_light: true
+      amp_lr_apply_convergence: false
+      lr_source_start_factor: 1.0
+      lr_source_final_factor: 1.0
+      lr_source_scheme: constant
+      lr_source_delay_fraction: 0.0
+      lr_conv_start_factor: 1.0
+      lr_conv_final_factor: 1.0
+      lr_conv_scheme: constant
+      lr_conv_delay_fraction: 0.0
+      lr_light_start_factor: 1.0
+      lr_light_final_factor: 1.0
+      lr_light_scheme: constant
+      lr_light_delay_fraction: 0.0
+      lens_light_mask_downweight_start: null
+      lens_light_mask_downweight_final: null
+      lens_light_mask_downweight_scheme: linear
+      lens_light_mask_downweight_delay_fraction: 0.0
+      use_lr_scheduler: false
+      lr_min_ratio: 0.01
+      update_mode: jacobi
+      tau_source_start: 1.0
+      tau_source_final: 1.0
+      tau_source_scheme: linear
+      tau_conv_start: 1.0
+      tau_conv_final: 1.0
+      tau_conv_scheme: linear
+      tau_light_start: 1.0
+      tau_light_final: 1.0
+      tau_light_scheme: linear
+      gradient_balance_diagnostics:
+        mode: 'off'
+      tau_source: 1.0
+      tau_conv: 1.0
+      tau_light: 1.0
+  dps:
+    mcmc_sampler_config: null
+  prior_conditioning:
+    source:
+      mode: none
+      interface: none
+      label_names: []
+      label_values: {}
+      cfg:
+        enabled: false
+    coupled_lens:
+      mode: conditional
+      label_names:
+      - lens_redshift
+      label_values:
+        lens_redshift:
+          mode: scalar
+      cfg:
+        enabled: false
+sampler:
+  latent: false
+  sampling_mode: Both
+  annealing_scheduler_config:
+    name: edm
+    num_steps: 250
+    sigma_max: 10.0
+    sigma_min: 0.015
+    timestep: poly-7
+  diffusion_scheduler_config:
+    name: edm
+    num_steps: 8
+    sigma_min: 0.01
+    timestep: poly-7
+    terminal_projection: none
+  prior_polish_config:
+    mode: pfode
+    latents:
+    - source
+    - lens_light
+    apply_sigma_max: 10.0
+    apply_start_fraction: 0.0
+    apply_end_fraction: 1.0
+    rho: 0.03
+    rho_source: 0.03
+    rho_convergence: 0.03
+    rho_lens_light: 0.03
+    rho_lens: 0.03
+    blend: 0.0
+    blend_source: 1.0
+    blend_convergence: 0.0
+    blend_lens_light: 1.0
+    noise_scale: 0.0
+    pfode_steps: 2
+    verbose: false
+  coupled_lens_input_config:
+    daps:
+      mode: joint
+      switch_fraction: 0.5
+    pnpdm:
+      mode: joint
+  pnpdm_update_config:
+    prior_update_mode: full
+    prior_blend_source: 1.0
+    prior_blend_lens: 1.0
+    denoiser_rho_mode: shared
+    denoiser_rho_type: exponential
+    denoiser_rho: 0.3
+    denoiser_rho_decay_rate: 0.9
+    denoiser_rho_min: 0.015
+    lens_light_freeze_mode: start
+    lens_light_freeze_after_iterations: null
+    lens_light_freeze_snapshot: prior_x
+    lens_light_freeze_center_update_mode: likelihood_only
+    lens_light_freeze_center_radius_pixels: 4
+  pnpdm_annealing_scheduler_config:
+    num_steps: 100
+    rho_type: exponential
+    rho: 0.3
+    rho_decay_rate: 0.9
+    rho_min: 0.015
+  pnpdm_diffusion_scheduler_config:
+    mode: edm
+    common_kwargs:
+      num_steps: 40
+      sigma_min: null
+      sigma_max: null
+      alpha: 1
+      S_churn: 0
+      S_min: 0
+      S_max: .inf
+      S_noise: 1
+    vp_kwargs:
+      solver: euler
+      discretization: vp
+      schedule: vp
+      scaling: vp
+      epsilon_s: 0.001
+    ve_kwargs:
+      solver: euler
+      discretization: ve
+      schedule: ve
+      scaling: none
+    iddpm_kwargs:
+      solver: euler
+      discretization: iddpm
+      schedule: linear
+      scaling: none
+      C_1: 0.001
+      C_2: 0.008
+      M: 1000
+    edm_kwargs:
+      solver: euler
+      discretization: edm
+      schedule: linear
+      scaling: none
+      rho: 7
+  dps_annealing_scheduler_config:
+    scale_start: 0.0
+    scale_end: 1.0
+    schedule: sigmoid
+    t_bar: 500
+    sigma_t: 20
+  dps_diffusion_scheduler_config:
+    num_steps: 1000
+    noise_schedule: linear
+    model_mean_type: epsilon
+    model_var_type: learned_range
+    dynamic_threshold: false
+    clip_denoised: false
+    rescale_timesteps: false
+    timestep_respacing: 1000
+  annealing_scheduler_lens_light_config: null
+  pnpdm_annealing_scheduler_source_config: null
+  pnpdm_annealing_scheduler_convergence_config: null
+  pnpdm_annealing_scheduler_lens_light_config: null
+  pnpdm_diffusion_scheduler_source_config: null
+  pnpdm_diffusion_scheduler_convergence_config: null
+  pnpdm_diffusion_scheduler_lens_light_config: null
+  diffusion_scheduler_source_config: null
+  diffusion_scheduler_convergence_config: null
+  diffusion_scheduler_lens_light_config: null
+  dps_annealing_scheduler_source_config: null
+  dps_annealing_scheduler_convergence_config: null
+  dps_annealing_scheduler_lens_light_config: null
+  dps_diffusion_scheduler_source_config: null
+  dps_diffusion_scheduler_convergence_config: null
+  dps_diffusion_scheduler_lens_light_config: null
+prior_models:
+  source:
+    name: ddpm
+    model_config:
+      image_size: 128
+      num_channels: 128
+      num_res_blocks: 2
+      in_channels: 1
+      class_cond: false
+      attention_resolutions: 16
+      learn_sigma: true
+      num_heads: 4
+      num_head_channels: 64
+      num_heads_upsample: -1
+      resblock_updown: true
+      use_fp16: false
+      use_scale_shift_norm: true
+      redshift_cond_dim: 0
+      channel_mult: ''
+      use_checkpoint: false
+      dropout: 0.0
+      use_new_attention_order: false
+      grayscale: true
+      model_path: ${paths.priors_root}/source.pt
+  coupled_lens:
+    name: ddpm
+    model_config:
+      image_size: 128
+      num_channels: 128
+      num_res_blocks: 2
+      in_channels: 2
+      class_cond: false
+      attention_resolutions: 16
+      learn_sigma: true
+      num_heads: 4
+      num_head_channels: 64
+      num_heads_upsample: -1
+      resblock_updown: true
+      use_fp16: false
+      use_scale_shift_norm: true
+      channel_mult: ''
+      use_checkpoint: false
+      dropout: 0.0
+      use_new_attention_order: false
+      grayscale: true

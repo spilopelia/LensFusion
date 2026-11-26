@@ -1,0 +1,16 @@
+# Reporting only: consumed by post_eval.py --publication-qc-config.
+# Arrays determine example counts; at most six examples fit on a page.
+ranked_quantiles: [0.02, 0.20, 0.40, 0.60, 0.80, 0.95]
+passing_quantiles: [0.10, 0.50, 0.90]
+# Zero selects the nearest failing-side case within its canonical category.
+failure_quantiles: [0.0, 0.50, 0.90]
+rows_per_page: 6
+# Top-centred PSNR on reconstruction panels; GT-peak normalization for all fields.
+show_psnr: true
+# Jitter is an integer rank offset drawn within +/- this value, ranked gallery only.
+rank_jitter: 0
+rank_jitter_seed: 42
+# Empty lists mean automatic; None/null in an individual slot keeps it automatic.
+ranked_system_ids: []
+# Codes are the existing ER/HLR/fragmentation bit flags; each list has three slots.
+category_system_ids: {}

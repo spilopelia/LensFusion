@@ -1,0 +1,449 @@
+gpu: 0
+batch_size: 10
+num_runs: 1
+num_images: 10
+
+# GPU execution policy. Scientific meanings remain unchanged: batch_size is the
+# number of distinct physical samples and num_runs is the number of logical
+# inference realizations. flatten_into_batch executes their Cartesian product
+# as one GPU batch and restores [run, sample, ...] before evaluation/saving.
+run_output:
+  # full: canonical in-process evaluation/visualization.
+  # bundle_only: inference-only durable bundle for later aggregate post_eval.py.
+  # mge_materialize: ordinary-mock-only MGE fit-input materialization; exits before sampler/model construction.
+  mode: full  # full | bundle_only | mge_materialize
+  # Optional durable stage/run journal for serial trajectory-free BOTH production.
+  # Supported for full and bundle_only output modes. A completed DAPS stage and
+  # completed logical run are checkpointed atomically; resume validates those
+  # files and skips only completed boundaries. Full-output canonical final files
+  # are rematerialized from sampler/checkpoint endpoints, not trajectory tensors.
+  # Checkpoints are execution journals, not replacements for canonical outputs.
+  checkpoint:
+    enabled: false
+    resume: false
+    # Require all final-run checkpoints and re-publish bundle without sampling.
+    # Use only to repair post-inference output materialization.
+    finalize_only: false
+    # Strict by default. archive_and_restart is an explicit same-root recovery
+    # escape hatch: incompatible stage/run checkpoints are moved under
+    # recovery_archive/ before the affected boundary is recomputed. Explicit
+    # cross-result daps_handoff.load_root reuse remains strict and is never
+    # auto-archived.
+    incompatible_policy: error  # error | archive_and_restart
+
+# Human-facing runtime diagnostic rendering. Scientific tensors/manifests are
+# persisted independently of this policy. Large mock campaigns should use
+# deferred and render representative/outlier figures later in post_eval.
+diagnostics:
+  render_policy: full  # full | sampled | deferred
+  sample_limit_per_chunk: 4
+
+run_execution:
+  mode: serial  # serial | flatten_into_batch
+  # Optional stage-local execution micro-batches. Null preserves the complete
+  # logical batch; explicit values must be <= the logical batch size. These
+  # change scheduling/RNG consumption only; the persisted
+  # logical sample set and final bundle shape remain unchanged. Sample-axis
+  # micro-batching is currently enabled only for ordinary-mock chunk children.
+  stage_batch_size:
+    daps: null
+    pnpdm: null
+  # Set only by the large ordinary-mock chunk launcher.  This is a guard, not
+  # a user-facing scientific mode: observation/replay children fail fast.
+  sample_chunk_child: false
+  parallel:
+    enabled: false
+    backend: torchrun
+    # Phase 1 keeps every physical sample batch intact and shards complete
+    # logical runs across one process/GPU each.  This preserves ranked replay
+    # placement and the DAPS -> PnPDM handoff.  Sample-axis sharding is not yet
+    # supported; require number of launched GPU workers <= num_runs.
+    shard_axis: runs_first
+    cleanup_shards: false
+save_dir: ./results
+name: demo
+wandb: False
+# Optional human-facing per-sample artifacts. Canonical bundles/checkpoints are
+# controlled by run_output and are never disabled by these flags.
+artifacts:
+  sample_previews: true
+  per_sample_final: true
+# Trajectory recording is a computation/memory policy; raw/video persistence is
+# valid only when recording is enabled.
+trajectory:
+  record: true
+  # Controls only persistence of already-computed first/last MCMC update
+  # gradients. full preserves historical spatial gradient-map videos/raw files;
+  # summary stores compact per-frame statistics; off stores no gradient
+  # representation while retaining state/scalar trajectory data.
+  gradients:
+    mode: full  # off | summary | full
+    outer_sampling: all
+  save_raw: false
+  save_video: true
+  # If true, multiband runs save only the all-band latent video.
+  video_allband_only: true
+verbose: True
+show_eval: False
+eval_fid: False
+eval_fn_list: ['psnr', 'ssim']
+task_group: pixel
+project_name: 'Strong_lensing'
+seed: 42
+start_idx: 0
+
+# Default ordinary-mock measurement/cohort selection. This runs on clean GT
+# fields before measurement noise and inference. A failed source pairing retries
+# sources while keeping the same lens; only after exhausting those attempts is a
+# bounded deterministic replacement-lens lane used. Observation and
+# reconstruction-replay modes do not use this selector.
+mock_measurement_selection:
+  enabled: true
+  minimum_einstein_radius_arcsec: 0.5
+  minimum_lensed_source_components: 2
+  accept_connected_arcs: true
+  minimum_arc_coverage_deg: 180.0
+  minimum_arc_annular_flux_fraction: 0.8
+  minimum_arc_dominant_flux_fraction: 0.8
+  maximum_arc_radial_scatter_fraction: 0.35
+  arc_radial_min_er: 0.5
+  arc_radial_max_er: 1.5
+  # Keep these identical to source_component_metrics defaults.
+  component_smoothing_sigma_pix: 1.0
+  component_threshold_fraction_of_peak: 0.05
+  max_source_attempts_per_lens: 16
+  max_lens_replacements: 4
+  # The large sample-chunk scheduler fills this from the complete global sample
+  # range so retry/fallback candidate lanes do not depend on chunk boundaries.
+  global_sample_count: null
+
+# Synthetic-mock construction RNG policy. Historical experiments retain the
+# device-local batch stream; large maintained mock cohorts may opt into one CPU
+# stream per global physical sample so stochastic data construction is stable
+# across CUDA devices and chunk partition. This does not control inference RNG.
+mock_randomness:
+  policy: legacy_device_stream  # legacy_device_stream | cpu_per_sample_v1
+  # Null preserves historical fallback to the process/chunk seed. Maintained
+  # large mock campaigns pin this explicitly (often via ${seed}) so physical
+  # mock construction is independent of execution chunking.
+  base_seed: null
+
+# Persistent MGE cache root. Null keeps dataset-adjacent storage; large
+# maintained cohorts may provide one explicit experiment-owned namespace.
+mge_cache:
+  root: null
+  # Explicit rebuild of a sealed/corrupt generation; never overwrite certification.
+  generation_revision: 0
+  # prefer/content preserves the general interactive behavior. Large immutable
+  # campaigns may opt into manifest_index + require so GPU inference consumes
+  # already-precomputed products and is never allowed to run SciPy fitting.
+  policy: prefer  # prefer | require | off
+  lookup: content  # content | manifest_index
+
+# Ordinary-mock measurement noise. Legacy homogeneous Gaussian behavior remains
+# the repository default so historical launchers keep their original tau=sigma
+# semantics. New observation-matched mock launchers opt into the explicit
+# variance-map mode and use tau=1.
+mock_noise:
+  mode: legacy_gaussian  # legacy_gaussian | fixed_plus_clipped_signal_gaussian | fixed_plus_signal_gaussian
+  background_sigma: 0.008
+  background_sigma_mode: fixed
+  background_sigma_min: 0.007
+  background_sigma_max: 0.010
+  signal_variance_coefficient_mode: fixed
+  signal_variance_coefficient_value: 0.00045
+  signal_variance_coefficient_min: 0.00035
+  signal_variance_coefficient_max: 0.00055
+  peak_sigma_mode: fixed  # fixed | uniform
+  peak_sigma_value: 0.020
+  peak_sigma_min: 0.015
+  peak_sigma_max: 0.025
+  intensity_clip: 0.5
+  variance_floor: 1.0e-12
+
+# Pseudo-random inference is reseeded independently for every run after model
+# construction.  DAPS keeps the historical run seed; the maintained
+# stage_keyed_v1 policy derives PnP-DM from that run identity so a completed
+# DAPS handoff can resume without depending on incidental CUDA RNG topology.
+# cuDNN benchmarking remains enabled for production throughput; neither switch
+# implies bitwise CUDA reproducibility for the complete lensing path.
+reproducibility:
+  cudnn_deterministic: true
+  cudnn_benchmark: true
+  inference_randomness:
+    policy: stage_keyed_v1  # stage_keyed_v1 | legacy_continuous_stream
+
+# Inference mode: joint, source_only, lens_only.
+inference_mode: joint
+
+# Observation likelihood selection. The default preserves the historical
+# fixed HST variance-map likelihood. Model-dependent variance is opt-in and
+# requires calibrated electron-rate observation metadata.
+observation_likelihood:
+  mode: gaussian_varmap
+  model_variance:
+    fixed_variance_source: infer_from_total  # infer_from_total | explicit
+    exposure_time_s: null                    # null -> FITS EXPTIME, scalar/list/dict override allowed
+    noise_correlation_factor: null           # null -> noise FITS NOISECOR
+    fixed_variance_value: null               # scalar/list/dict, explicit mode only
+    variance_floor: 1.0e-12
+    negative_fixed_variance_tolerance: 1.0e-12
+
+# Prior topology is independent from concrete checkpoint/model selection.
+# Supported values: none/no_light, separate, coupled, hybrid.
+# Select concrete checkpoint configs explicitly with prior_models/<branch>=<config>.
+prior:
+  mode: none
+  # Explicit hybrid prior weighting:
+  #   score = coupled * coupled_score + convergence/lens_light * marginal_score.
+  hybrid_weights:
+    coupled: 1.0
+    convergence: 1.0
+    lens_light: 1.0
+
+skip_first_diffusion: False
+src_init_path: 'data/init/gaussian6.npy'
+conv_init_path: 'data/init/sie_arcsinh1.5.npy'
+light_init_path: null
+add_bright_spot: False
+er_thresh: 0.5
+er_guard_steps: -1
+extra_diffusion_steps: 0
+extra_diffusion_sigma: 0.05
+extra_add_noise: True
+# Optional strict DAPS-stage reuse for sampling_mode=Both.
+# When load_root is null, DAPS runs normally and a handoff is saved immediately
+# after each completed DAPS run. When load_root points to a prior result root,
+# DAPS is skipped only after exact DAPS-config and runtime-data fingerprints match.
+daps_handoff:
+  load_root: null
+  save: true
+  include_trajectory: false
+  # Optional one-time PnP-DM source initialization override. This does not
+  # change the saved DAPS handoff or imply external likelihood ownership.
+  source_override:
+    mode: none  # none | external_reference
+# Optional low-overhead production-path runtime profiler. Coarse sampler blocks
+# are measured on every call; expensive operator/VJP/regularizer details are
+# sampled every N calls and extrapolated from their observed mean.
+runtime_profiling:
+  enabled: true
+  detail_sample_every: 100
+  regularizer_breakdown: true
+  # Optional flushed stage checkpoints for cluster stall diagnosis.
+  live_progress: false
+
+# Experiment-level amplitude initializer sweeps. These are resolved before each
+# run and converted into typed task.operator.amplitudes.*.init overrides.
+amplitude_init_sweeps:
+  source:
+    enabled: false
+    mode: cycle
+    values: []
+  lens_light:
+    enabled: false
+    mode: cycle
+    values: []
+
+# Additive literature-facing production reporting for ordinary single-source
+# observation runs.  These settings do not alter DAPS/PnPDM, the lensing
+# likelihood, or neural-prior conditioning.
+production:
+  enabled: true
+  system_info:
+    # Leave null for maintained SLACS observations; the resolver derives the
+    # canonical slacs#### identifier from recognizable observation/result provenance.
+    # New external data should still set a stable explicit identifier when known;
+    # legacy cached rebuilds may fall back to the local result-directory name.
+    system_id: null
+    sources:
+      - type: observation_fits
+      - type: catalog
+        path: data/metadata/slacs_gold_physical_redshifts.txt
+  cosmology:
+    # Keep the physical-reporting cosmology identical to the existing J0946
+    # source-plane geometry implementation.
+    h0_km_s_mpc: 67.74
+    omega_m: 0.3089
+  kappa_prior_reference:
+    # Provenance only: these values describe the approximate geometry used to
+    # construct/train the convergence prior. They are NOT used to rescale an
+    # inferred ordinary single-source convergence map.
+    lens_redshift: 0.5
+    source_redshift: 1.5
+  mode_review:
+    # Production physical branches are defined only by Einstein radius. Source
+    # half-light radius is retained as a diagnostic/gallery coordinate but does
+    # not create additional mode labels. A manual representative re-anchors the
+    # primary automatically discovered ER branch without editing memberships.
+    max_er_modes: 4
+    minimum_mode_size: 3
+    minimum_silhouette: 0.45
+    # In addition to silhouette separation, adjacent ER branches must have a real
+    # gap relative to the ensemble ER IQR. The copied review notebook can override
+    # this threshold for one difficult system without modifying repository code.
+    minimum_er_gap_iqr: 0.75
+    minimum_auto_quality_fraction: 0.70
+    minimum_auto_primary_er_fraction: 0.70
+    minimum_primary_mode_samples: 5
+    gallery_size: 5
+    gallery_er_weight: 4.0
+  critical_curve:
+    # Secondary topology diagnostic only. The maintained mean-kappa Einstein
+    # radius continues to define production modes and the circularized mass.
+    enabled: true
+    require_enclosing_center: true
+    reject_boundary_touching: true
+    boundary_margin_pixels: 1.0
+  qc:
+    # Exhaustive ER-mode galleries are paged separately from the compact
+    # representative-neighbour gallery. Each collection page shows at most this
+    # many reconstruction rows.
+    mode_collection_size: 5
+    # Fractional latent dispersion is only shown where the primary-mode pixelwise
+    # median exceeds this fraction of that field's peak median signal.
+    fractional_support_floor: 0.001
+  epl:
+    # Literature-comparable effective EPL compression over the strong-lensing
+    # region. Existing effective_epl_* fields retain the historical light-centred
+    # fit semantics; the free-centre fit is persisted separately as a diagnostic.
+    # The free normalization is not silently reinterpreted as the standard EPL
+    # Einstein scale: production reports the Einstein radius implied by (A,t) and
+    # flags large disagreement with the reconstruction R_E.
+    fit_radius_re: [0.5, 1.5]
+    window_comparison:
+      enabled: true
+      windows:
+        - {id: reference, radius_re: [0.5, 1.5], inner_rule: relative}
+        - id: adaptive
+          radius_re: [0.5, 1.5]
+          inner_rule: adaptive
+          inner_floor_arcsec: 0.4
+          inner_cap_arcsec: 0.8
+          inner_max_re: 0.8
+    max_center_offset_re: 0.5
+    # QC-only threshold for a free-EPL centre approaching either component-wise
+    # optimizer bound. The fitted centre is never clipped/replaced by this flag.
+    center_bound_review_fraction: 0.90
+    implied_re_fraction_review: 0.10
+  isodensity_structure:
+    # Independent contour-based mass-shape diagnostic. Each target radius is
+    # converted to a kappa level and the closed contour enclosing the global
+    # free-EPL mass centre is extracted. Primary q/PA and m=3/m=4 use a
+    # free-centre area-preserving ellipse; a separate fixed-global-centre ellipse
+    # supplies m=1 so centroid/lopsidedness is not mixed into q/PA/m=3/m=4.
+    enabled: true
+    target_radii_re: [0.2, 0.3, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2]
+    max_center_offset_re: 0.25
+    minimum_contour_points: 12
+    # Geometric data support: fraction of azimuth bins touched by the arc mask in
+    # a narrow annulus around each contour radius.
+    arc_azimuth_bins: 72
+    arc_support_half_width_re: 0.10
+  central_image:
+    # Post-production phenotype split inside the final reviewed primary ER group.
+    # Classification uses the amplitude-scaled pre-PSF source-only image inside
+    # a fixed observation-centred non-arc aperture; it never changes ER grouping
+    # or the representative. The post-PSF source-only image is retained only as
+    # an observability diagnostic for those same pre-PSF phenotype groups.
+    enabled: true
+    aperture_radius_arcsec: 0.20
+    exclude_arc_mask: true
+    post_psf_diagnostic: true
+    # Dimensionless central-non-arc / canonical-arc pre-PSF peak-ratio phenotype
+    # threshold. This is not a calibrated observational detection significance.
+    peak_ratio_threshold: 0.01
+  subhalo_screen:
+    # Additive post-production screening on the final reviewed ER groups.
+    # Candidate proposal is not restricted by the arc mask; arc support and ER
+    # location are confidence/QC metadata only. Thresholds are screening
+    # heuristics, not calibrated detection significances.
+    enabled: true
+    mode_scope: all_er_modes
+    save_figures: true
+    min_mode_samples: 10
+    epl_fit_radius_re: [0.5, 1.5]
+    epl_center_free: false
+    # Keep the subhalo-screen smooth null on the reconstruction Einstein scale.
+    # The literature-facing production.epl fit remains free-normalization.
+    epl_screen_match_einstein_radius: true
+    # Provisional QC gates. These are review heuristics to calibrate on smooth
+    # null mocks / injected subhalos, not literature significances.
+    epl_success_fraction_review: 0.90
+    epl_mismatch_log_rms_review: 0.18
+    epl_mismatch_log_rms_fail: 0.30
+    epl_er_fractional_mismatch_review: 0.08
+    epl_er_fractional_mismatch_fail: 0.15
+    low_order_angular_max_m: 4
+    low_order_angular_power_review: 0.55
+    low_order_angular_power_fail: 0.75
+    smooth_sigma_pix: 1.0
+    maximum_filter_size_pix: 5
+    candidate_min_separation_pix: 4.0
+    max_candidates_per_mode: 3
+    aperture_radius_pix: 3.0
+    local_peak_search_radius_pix: 5.0
+    localization_r68_pix_review: 2.5
+    localization_r68_pix_fail: 4.0
+    local_component_threshold_fraction: 0.50
+    component_equivalent_radius_pix_review: 4.0
+    component_equivalent_radius_pix_fail: 6.0
+    component_elongation_review: 3.0
+    component_elongation_fail: 5.0
+    arc_dilation_pix: 3
+    er_core_range: [0.7, 1.3]
+    er_extended_range: [0.5, 1.5]
+    search_r_over_re_range: [0.25, 2.0]
+    # Restrict candidate/display support to ER extended (0.5--1.5 R_E).
+    # Dilated arcs classify observational support without expanding screening.
+    candidate_search_requires_extended_support: true
+    positive_fraction_possible: 0.80
+    positive_fraction_borderline: 0.65
+    same_radius_percentile_possible: 0.95
+    same_radius_percentile_borderline: 0.85
+    robust_spatial_score_possible: 2.0
+    robust_spatial_score_borderline: 1.0
+    local_peak_presence_possible: 0.70
+    light_positive_fraction_flag: 0.75
+    light_same_radius_percentile_flag: 0.90
+    light_peak_offset_pix_flag: 2.0
+    lens_light_source_stealing_review: 0.15
+    lens_light_source_stealing_fail: 0.35
+    light_source_corr_review: 0.60
+    # Candidate-local foreground/source ownership and same-sample mass/light
+    # coupling gates. Provisional QC thresholds; calibrate on smooth nulls and
+    # injected-subhalo ensembles before interpreting them as detection cuts.
+    light_local_stealing_review: 0.35
+    light_local_stealing_fail: 0.60
+    light_data_ownership_review: 0.35
+    light_data_ownership_fail: 0.60
+    light_source_deficit_corr_review: 0.60
+    light_source_deficit_corr_fail: 0.85
+    light_arc_elongation_review: 2.0
+    light_tangential_alignment_deg_review: 30.0
+    kappa_light_spearman_review: 0.45
+    kappa_light_spearman_fail: 0.70
+    kappa_light_joint_positive_review: 0.75
+    kappa_light_joint_positive_fail: 0.90
+    n_same_radius_controls: 96
+  radial_mass_structure:
+    # Additional pixelated-map information. The centre is fixed to the global
+    # free-centre EPL mass centre. gamma'(R) comes from the circularized kappa
+    # profile; q(R)/PA(R) are annular 2-D EPL-equivalent shape fits with that
+    # local slope fixed. These diagnostics do not alter selection or ER modes.
+    enabled: true
+    radius_range_re: [0.2, 2.2]
+    annulus_width_re: 0.2
+    slope_window_re: 0.4
+    min_shape_pixels: 24
+    min_slope_bins: 4
+    summary_regions:
+      inner: [0.2, 0.5]
+      einstein: [0.8, 1.2]
+      outer: [1.5, 2.0]
+
+# Explicit one-system candidate selector; ordinary mocks are unaffected.
+mock_powerlaw:
+  enabled: false
+  candidate_id: null
+  per_run_figures: false

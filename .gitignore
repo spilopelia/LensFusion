@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venvs/
+.ipynb_checkpoints/
+results/
+cache/
+logs/
+slurm-*.out
+data/mock/
+data/legacy/
+*.egg-info/
+.pytest_cache/

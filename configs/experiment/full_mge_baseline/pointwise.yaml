@@ -1,0 +1,3 @@
+# @package _global_
+# Separate campaign from both historical 2x8 and shell-baseline full-MGE runs.
+name: mock${num_images}_nativecosmos_full2x15_it35_tol1e5_pointwise_nestedv2_src${task.operator.source_fov}_selection-arcs-v2_noise-signal-v1_mask-v7-gt-light-centre_amp-r4_core-occluded-r8_bcore-ref-v1_contrast-m2to0p1_cap1p5_seed${seed}

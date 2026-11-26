@@ -1,0 +1,32 @@
+# SLACS1029 reprocessed SLACS Gold HST/ACS F814W observation.
+name: fits_observation
+bands: [i]
+
+image_paths: data/legacy/slacs/slacs1029/f814W/cutout_cr_sci.fits
+noise_paths: data/legacy/slacs/slacs1029/f814W/cutout_cr_noise.fits
+pixel_mask_paths: data/legacy/slacs/slacs1029/f814W/cutout_cr_mask.fits
+pixel_mask_semantics: invalid_is_nonzero
+noise_kind: std
+default_sigma: 0.01
+psf_path: data/legacy/slacs/slacs1029/f814W/cutout_cr_psf.fits
+
+# Native ACS sampling. The crop is explicit/opt-in and is resolved in native pixels.
+pixel_scale_arcsec: 0.05
+spatial_crop:
+  mode: none  # none | centered_fov | pixel_bounds
+
+# Native observation center is resolved once from the brightest valid pixel.
+center_mode: brightest
+center_yx: null
+center_search_radius_pixels: 16
+
+source_shape: [1, 128, 128]
+lens_light_shape: [1, 128, 128]
+convergence_shape: [1, 128, 128]
+custom_source_path: null
+custom_convergence_path: null
+
+# Placeholder conditioning used by the currently trained single-redshift lens prior.
+lens_redshift: 0.1
+
+load_lens_light: together

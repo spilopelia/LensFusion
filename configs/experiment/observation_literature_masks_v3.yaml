@@ -1,0 +1,25 @@
+# @package _global_
+# Future literature campaigns. Historical saved configurations are unchanged.
+data:
+  center_search_radius_pixels: null
+  center_search_radius_arcsec: 0.80
+  center_exclude_arcs: true
+  center_arc_mask_path: ${task.operator.default_arc_mask_path}
+task:
+  lens_light_reference:
+    protected_core_radius_arcsec: 0.40
+    core_admission: "off"
+  operator:
+    amplitudes:
+      lens_light:
+        mge:
+          fit_radius_pixels: 4.0
+          sigma_max_pixels: null
+          amplitude_reference_max_scale: 1.5
+    foreground_mask_policy:
+      core_radius_pixels: null
+      core_radius_arcsec: 0.40
+      center_search: {exclude_arcs: true, core_admission: "off"}
+      amplitude_mge: {exclude_arcs: true, core_admission: "off"}
+      regularizer_inner_mge: {exclude_arcs: true, core_admission: "off"}
+      regularizer_outer_mge: {exclude_arcs: true, core_admission: "off"}
