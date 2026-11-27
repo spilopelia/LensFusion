@@ -22,7 +22,7 @@ SUPPLEMENTARY_WIDTH_IN = 7.0
 SUPPLEMENTARY_COLUMN_WIDTH_IN = 3.5
 RECOVERY_CURVE_COLORS = ("#1565D8", "#F57C00", "#159D62")
 CATEGORY_COLORS = (*RECOVERY_CURVE_COLORS, "#9461C9", "#D95A70", "#60788A")
-COUNT_FILL_COLOR = "#ECEFF2"
+COUNT_FILL_COLOR = "#E0E4E8"
 HISTOGRAM_FILL_COLOR = "#DEE5EB"
 HISTOGRAM_EDGE_COLOR = "#60788A"
 ZERO_COLOR, MEDIAN_COLOR = "#111111", "#D55E00"
@@ -30,7 +30,8 @@ PERCENTILE_COLOR, THRESHOLD_COLOR = "#858585", "#1565D8"
 PERCENTILE_LABEL = "16th–84th percentiles"
 MINIMUM_BIN_SYSTEMS = 30
 LOW_SUPPORT_FRACTION = .01
-LOW_SUPPORT_COLOR = "#AEB6C1"
+LOW_SUPPORT_LABEL = "Low bin occupancy"
+LOW_SUPPORT_STYLE = dict(facecolor="none", edgecolor="#9CA3AB", hatch="//", linewidth=0)
 TREND_MARKER_SIZE = 1.8
 # Display windows only. No scientific eligibility, scalar or recovery cut changes.
 RADIUS_DISPLAY = {
@@ -120,7 +121,7 @@ def report_style(func):
 
 def draw_system_counts(ax, counts, edges):
     """Shared quiet background and right-axis formatting for trend panels."""
-    ax.stairs(counts, edges, fill=True, facecolor=COUNT_FILL_COLOR, linewidth=0,
+    ax.stairs(counts, edges, fill=True, facecolor=COUNT_FILL_COLOR, edgecolor="none", linewidth=0,
               label="System count")
     # The secondary right scale owns this border; suppress the primary ticks there.
     for primary in ax.figure.axes:
@@ -149,7 +150,7 @@ def share_system_count_axes(axes):
 
 def support_legend_handles(axes):
     if any(getattr(ax, "_gt_bin_support", {}).get("regions") for ax in axes):
-        return [Patch(facecolor=LOW_SUPPORT_COLOR, alpha=.26, label="Low bin support")]
+        return [Patch(**LOW_SUPPORT_STYLE, label=LOW_SUPPORT_LABEL)]
     return []
 
 
@@ -185,7 +186,7 @@ def gt_bin_support(x, edges):
 
 
 def draw_gt_bin_support(ax, x, edges):
-    """Fade sparse GT regions while leaving empirical curves/data visible."""
+    """Hatch sparse GT regions without obscuring empirical curves/data."""
     support = gt_bin_support(x, edges)
     ax._gt_bin_support = support
     limits = ax.get_xlim()
@@ -194,8 +195,10 @@ def draw_gt_bin_support(ax, x, edges):
             low = min(low, limits[0])
         if high == support["edges"][-1]:
             high = max(high, limits[1])
-        ax.axvspan(low, high, color=LOW_SUPPORT_COLOR, alpha=.26,
-                   linewidth=0, zorder=6, label="Low bin support" if i == 0 else "_nolegend_")
+        # Scope the thin strokes to occupancy artists, not other report hatches.
+        with plt.rc_context({"hatch.linewidth": .45}):
+            ax.axvspan(low, high, **LOW_SUPPORT_STYLE,
+                       zorder=1.5, label=LOW_SUPPORT_LABEL if i == 0 else "_nolegend_")
     for boundary in support["boundaries"]:
         ax.axvline(boundary, color="#596473", linestyle=(0, (3, 3)), lw=.8, zorder=7)
     ax.set_xlim(limits)

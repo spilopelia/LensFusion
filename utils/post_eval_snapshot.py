@@ -112,7 +112,7 @@ def load_post_eval_snapshot(root, *, coverage="complete", pattern=None, options=
               "forward_operator/lens_light_reference.py",
               "forward_operator/latent_mappings.py", "utils/inference_endpoint.py",
               "utils/helpers.py", "utils/daps_handoff.py",
-              "utils/mock_prepared_inputs.py")
+              "utils/mock_prepared_inputs.py", "utils/post_eval_numeric_reuse.py")
     identity = dict(schema_version=1, input_root=str(root), coverage_policy=coverage,
         chunk_plan_sha256=None if plan_bytes is None else hashlib.sha256(plan_bytes).hexdigest(),
         bundles=records, pending_chunks=pending, evaluation_options=dict(options or {}),

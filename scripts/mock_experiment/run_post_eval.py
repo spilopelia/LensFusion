@@ -51,10 +51,8 @@ def main() -> int:
     # output directories retain their original final-stage behavior.
     if args.stage is None:
         args.stage = "final" if (args.plots_only or args.publication_qc_only or args.output_root is not None) else "both"
-    if args.stage == "both" and (args.plots_only or args.publication_qc_only or args.output_root is not None):
-        parser.error("--stage both cannot be combined with scoped refreshes or --output-root; select a single stage")
-    if args.plots_only and args.stage != "final":
-        parser.error("--plots-only renders the existing final-stage report only")
+    if args.stage == "both" and not args.plots_only and (args.publication_qc_only or args.output_root is not None):
+        parser.error("--stage both cannot be combined with publication QC refresh or a full-evaluation --output-root")
     if args.plots_only and args.coverage != "complete":
         parser.error("For a provisional saved report, use replot_saved_mock_metrics.py --input-root with its snapshot directory")
     if args.plots_only and (extra or args.publication_qc_config):
@@ -79,18 +77,47 @@ def main() -> int:
     if args.plots_only:
         if args.output_root is None:
             parser.error("--plots-only requires a separate --output-root")
-        prefix = args.report_prefix
-        if prefix is None:
-            candidates = [p for p in ('mock5000', 'mock_population', 'mock_batch')
-                          if (inference_root/'report'/f'{p}_summary.json').is_file()]
-            if len(candidates) != 1:
-                parser.error("Cannot infer one saved report; supply --report-prefix")
-            prefix = candidates[0]
-        command = [sys.executable, "scripts/post_eval/replot_saved_mock_metrics.py",
-                   "--input-root", str(inference_root), "--output-root", str(args.output_root),
-                   "--report-prefix", prefix]
-        print("[mock-post-eval] PLOTS " + " ".join(command), flush=True)
-        subprocess.run(command, cwd=REPO_ROOT, check=True)
+        destination = args.output_root.expanduser().resolve()
+        if (destination == inference_root or inference_root in destination.parents
+                or destination in inference_root.parents):
+            parser.error("--plots-only requires an output outside the inference tree")
+        mode = _saved_sampling_mode(inference_root) if args.stage != "final" else None
+        stages = ("final", "daps") if args.stage == "both" else (args.stage,)
+        if mode == "DAPS":
+            # DAPS-only canonical reports live at the final report location.
+            stages = ("final",)
+        elif mode in {"PNPDM", "DPS"} and args.stage == "both":
+            stages = ("final",)
+        elif mode in {"PNPDM", "DPS"} and args.stage == "daps":
+            parser.error("This campaign has no DAPS-stage report")
+        commands = []
+        for stage in stages:
+            saved = inference_root if stage == "final" else inference_root/"post_eval"/"daps"
+            prefix = args.report_prefix
+            if prefix is None:
+                candidates = [p for p in ('mock5000', 'mock_population', 'mock_batch')
+                              if (saved/'report'/f'{p}_summary.json').is_file()]
+                if len(candidates) != 1:
+                    parser.error(f"Cannot infer one saved {stage} report; supply --report-prefix")
+                prefix = candidates[0]
+            if args.stage != "final" and not (saved/'report'/f'{prefix}_summary.json').is_file():
+                parser.error(f"Missing saved {stage} report: {saved}")
+            target = destination/stage if args.stage == "both" else destination
+            # Resolve existing symlinks before forwarding to the renderer.
+            target = target.resolve()
+            if (target == inference_root or inference_root in target.parents
+                    or target in inference_root.parents):
+                parser.error("Saved report output must not alias the inference tree")
+            commands.append([sys.executable, "scripts/post_eval/replot_saved_mock_metrics.py",
+                             "--input-root", str(saved), "--output-root", str(target),
+                             "--report-prefix", prefix])
+        targets = [Path(command[command.index("--output-root")+1]) for command in commands]
+        if len(targets) == 2 and (targets[0] == targets[1] or targets[0] in targets[1].parents
+                                  or targets[1] in targets[0].parents):
+            parser.error("Final and DAPS replot outputs must be disjoint")
+        for command in commands:
+            print("[mock-post-eval] PLOTS " + " ".join(command), flush=True)
+            subprocess.run(command, cwd=REPO_ROOT, check=True)
         return 0
     if args.publication_qc_only:
         extra.append("--publication-qc-only")

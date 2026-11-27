@@ -39,7 +39,7 @@ from utils.mock_reporting_plotting import (
     RADIUS_DISPLAY, MINIMUM_BIN_SYSTEMS, apply_display_axis, view_counts,
     draw_system_counts, FRAGMENTATION_ERROR_BOUNDS, TREND_MARKER_SIZE, share_system_count_axes,
     data_coordinate_display, set_numeric_x_axis, draw_gt_bin_support, gt_bin_support,
-    support_legend_handles, LOW_SUPPORT_FRACTION,
+    support_legend_handles, LOW_SUPPORT_FRACTION, LOW_SUPPORT_LABEL,
 )
 from utils.source_morphology import (
     DEFAULT_SOURCE_COMPONENT_SMOOTHING_SIGMA_PIX,
@@ -1694,7 +1694,7 @@ def _save_recovery_overview(metrics: Mapping[str, Any], out_path: Path, *, show_
         available = {handle.get_label(): handle for handle in
                      error_legend_handles(threshold=True, shaded=True, axes=axes)}
         # Reading order across rows: median / boundary; percentiles / low support.
-        legend_order = ("Median", "Recovery boundary", PERCENTILE_LABEL, "Low bin support")
+        legend_order = ("Median", "Recovery boundary", PERCENTILE_LABEL, LOW_SUPPORT_LABEL)
         handles = [available[label] for label in legend_order if label in available]
         legend = paper_legend(fig, handles=handles, loc="lower center",
                             bbox_to_anchor=(.51, .017), ncol=2, fontsize=6.9, **legend_kwargs())
@@ -2143,9 +2143,9 @@ def _save_robustness_overview(metrics: Mapping[str, Any], out_path: Path):
             handles, _ = ax.get_legend_handles_labels()
             if handles:
                 break
-    handles = [handle for handle in handles if handle.get_label() != "Low bin support"]
+    handles = [handle for handle in handles if handle.get_label() != LOW_SUPPORT_LABEL]
     handles += support_legend_handles(axes)
-    handles.append(Patch(facecolor=COUNT_FILL_COLOR, label="System count"))
+    handles.append(Patch(facecolor=COUNT_FILL_COLOR, edgecolor="none", label="System count"))
     legend = paper_legend(fig, handles=handles, loc="lower center", bbox_to_anchor=(.5, .035),
                         ncol=3, fontsize=6.9, **legend_kwargs())
     finish_paper_figure(fig, title="Recovery in at least one run across the mock population",
@@ -4192,7 +4192,7 @@ def save_mock_evaluation_report(
     summary["postpsf_peak_contrast_available_systems"] = int(np.isfinite(np.asarray(metrics.get("peak_contrast_gt_log10_postpsf_source_over_lens", []), dtype=float)).sum())
     summary["figure_display"] = dict(minimum_bin_systems=MINIMUM_BIN_SYSTEMS,
         low_support_fraction=LOW_SUPPORT_FRACTION,
-        low_support_policy="max(30, ceil(0.01 * finite eligible systems)); retain nonempty-bin estimates; shade sparse regions",
+        low_support_policy="max(30, ceil(0.01 * finite eligible systems)); retain nonempty-bin estimates; hatch sparse regions",
         error_units="ER/HLR percent; fragmentation absolute difference",
         contrast_definition="log10(max(post-PSF lensed source)/max(post-PSF foreground))",
         radius_windows={key: {name: np.asarray(value).tolist() for name, value in spec.items()}

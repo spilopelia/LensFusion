@@ -1381,6 +1381,7 @@ def evaluate_runs_select_and_summarize(
     hlr_abs_frac_er_thr: float = 0.15,
     hlr_abs_frac_hlr_thr: float = 0.3,
     chunk_size: int = 100,
+    numerical_cache=None,
 ):
     """
     Select best run per sample, compute χ², and optionally compute / plot ER and HLR
@@ -1406,6 +1407,13 @@ def evaluate_runs_select_and_summarize(
 
     from utils.measurement_metrics import measurement_chi2_batched
     from utils.utils import apply_eval_mask, einstein_radius_hard, half_light_radius, hlr_if_single_galaxy
+    from utils.post_eval_numeric_reuse import legacy_cached_call
+
+    def _cached_tensor(function, *args, **kwargs):
+        return legacy_cached_call(numerical_cache, function, *args, tensor_device=y_n.device, **kwargs)
+
+    def _cached_hlr(*args, **kwargs):
+        return _cached_tensor(half_light_radius, *args, **kwargs)
 
     # ---------- helpers ----------
     def _strip_to_bhw(x):
@@ -1515,7 +1523,7 @@ def evaluate_runs_select_and_summarize(
             if not torch.allclose(er_center_yx, center_ref.expand_as(er_center_yx)):
                 return None
             center = center_ref.to(device=ref.device, dtype=ref.dtype)
-        thetaE = einstein_radius_hard(
+        thetaE = _cached_tensor(einstein_radius_hard,
             ref.unsqueeze(0),
             float(pixel_scale_kappa),
             center_yx=center,
@@ -1525,7 +1533,7 @@ def evaluate_runs_select_and_summarize(
         return float(thetaE.item())
 
     def _chi2_all_runs(full_y, y_meas, sig_like, mask_like):
-        chi2_rb, nvalid_rb, chi2_per_valid_rb = measurement_chi2_batched(
+        chi2_rb, nvalid_rb, chi2_per_valid_rb = _cached_tensor(measurement_chi2_batched,
             full_y,
             y_meas,
             sig_like,
@@ -2186,7 +2194,7 @@ def evaluate_runs_select_and_summarize(
             med_gt, q16_gt, q84_gt,
             med_b,  q16_b,  q84_b,
             f, f_lo, f_hi, n_f,
-        ) = _stacked_radial_profiles_and_frac_brightest_center(
+        ) = legacy_cached_call(numerical_cache, _stacked_radial_profiles_and_frac_brightest_center,
             gt_bhw, best_bhw,
             centers_yx=centers_yx,
             pixel_scale=float(pixel_scale),
@@ -2420,7 +2428,7 @@ def evaluate_runs_select_and_summarize(
                 med_gt, q16_gt, q84_gt,
                 med_b, q16_b, q84_b,
                 f, f_lo, f_hi, n_f,
-            ) = _stacked_radial_profiles_and_frac_brightest_center(
+            ) = legacy_cached_call(numerical_cache, _stacked_radial_profiles_and_frac_brightest_center,
                 gt[:, c], best[:, c],
                 pixel_scale=float(pixel_scale),
                 r_max_plot=r_max_plot,
@@ -2598,7 +2606,7 @@ def evaluate_runs_select_and_summarize(
                 device=kappa_bhw.device,
                 dtype=kappa_bhw.dtype,
             )
-        return einstein_radius_hard(
+        return _cached_tensor(einstein_radius_hard,
             kappa_bhw,
             float(pixel_scale_kappa),
             center_yx=center,
@@ -2696,7 +2704,7 @@ def evaluate_runs_select_and_summarize(
         if (gt_source is None) or (pixel_scale_source is None):
             raise ValueError("global_filter_mode requires GT HLR but gt_source or pixel_scale_source is missing.")
         src_gt_for_filter = _strip_to_bhw(gt_source.to(device))
-        hlr_gt_full_for_gtfilter = half_light_radius(
+        hlr_gt_full_for_gtfilter = _cached_hlr(
             src_gt_for_filter, float(pixel_scale_source), eps=float(eps)
         )
         bad_hlr = ~torch.isfinite(hlr_gt_full_for_gtfilter)
@@ -3031,8 +3039,8 @@ def evaluate_runs_select_and_summarize(
         src_gt = _strip_to_bhw(gt_source.to(device))              # [B,H,W]
         src_best_map = src_runs[best_run_idx.to(device), batch_idx]  # [B,H,W]
 
-        hlr_gt_full = half_light_radius(src_gt, float(pixel_scale_source), eps=float(eps))
-        hlr_rec_full = half_light_radius(src_best_map, float(pixel_scale_source), eps=float(eps))
+        hlr_gt_full = _cached_hlr(src_gt, float(pixel_scale_source), eps=float(eps))
+        hlr_rec_full = _cached_hlr(src_best_map, float(pixel_scale_source), eps=float(eps))
 
         denom_hlr = torch.clamp(hlr_gt_full.abs(), min=float(eps))
         abs_frac_err_hlr = (hlr_rec_full - hlr_gt_full).abs() / denom_hlr  # [B]
@@ -3302,10 +3310,10 @@ def evaluate_runs_select_and_summarize(
         light_gt_maps = _strip_to_bhw(gt_lens_light.to(device))         # [B,H,W]
         light_best_map = light_runs[best_run_idx.to(device), batch_idx] # [B,H,W]
 
-        light_hlr_gt_full = half_light_radius(
+        light_hlr_gt_full = _cached_hlr(
             light_gt_maps, float(pixel_scale_lens_light), eps=float(eps)
         )
-        light_hlr_rec_full = half_light_radius(
+        light_hlr_rec_full = _cached_hlr(
             light_best_map, float(pixel_scale_lens_light), eps=float(eps)
         )
         denom_light = torch.clamp(light_hlr_gt_full.abs(), min=float(eps))

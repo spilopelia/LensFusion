@@ -369,7 +369,7 @@ def _resolve_post_eval_root(root) -> Path:
 # ----------------------------
 # Main evaluation
 # ----------------------------
-def _load_daps_endpoint_views(bundle_path, bundle, operator, device):
+def _load_daps_endpoint_views(bundle_path, bundle, operator, device, *, endpoint_cache=None):
     """Read existing per-run stage handoffs without touching canonical bundles."""
     from forward_operator.latent_mappings import build_inv_latent_transforms_from_operator_config
     from utils.helpers import _forward_measurement_components_with_explicit_amplitudes
@@ -388,11 +388,12 @@ def _load_daps_endpoint_views(bundle_path, bundle, operator, device):
     if (task.get("external_source_light") or {}).get("enabled", False) or (task.get("external_lens_light") or {}).get("enabled", False):
         raise ValueError("DAPS endpoint forward modelling with external likelihood ownership is not supported")
     prepared_root = (config.get("mock_precomputed_inputs") or {}).get("root")
+    prepared_identity = None
     if prepared_root:
         # The prepared campaign assigns a distinct PSF and foreground centre to
         # each physical sample. Reuse those saved inputs, not a fresh operator PSF.
         from utils.mock_prepared_inputs import load_prepared_mock_chunk
-        prepared, _, _, curation_rows, _ = load_prepared_mock_chunk(
+        prepared, _, _, curation_rows, prepared_path = load_prepared_mock_chunk(
             Path(prepared_root).expanduser(),
             start_idx=int(torch.as_tensor(bundle["identity"]["sample_ids"])[0]),
             count=int(bundle["meta"]["num_images"]),
@@ -401,6 +402,8 @@ def _load_daps_endpoint_views(bundle_path, bundle, operator, device):
         operator._psf_is_custom = True
         operator.set_lens_light_mge_sample_curation(curation_rows)
         operator.restore_observation_center_state(prepared["observation_center"])
+        prepared_identity = dict(psf=operator.psf, observation_center=prepared["observation_center"],
+                                 curation=curation_rows)
     elif config["task"]["operator"].get("psf_cutout_size") is not None:
         raise ValueError(
             "Retrospective DAPS image evaluation requires the original prepared mock "
@@ -444,17 +447,54 @@ def _load_daps_endpoint_views(bundle_path, bundle, operator, device):
 
     # The forward operator and amplitude conventions are shared with inference.
     # Process one run at a time to preserve sample-owned PSF and reference axes.
-    with torch.no_grad():
-        components = render_endpoint_runs(
-            src, conv, light, a, b,
-            forward_components=lambda source, mass, foreground, aa, bb:
-                _forward_measurement_components_with_explicit_amplitudes(
-                    operator, source.to(device), mass.to(device),
-                    None if foreground is None else foreground.to(device),
-                    None if aa is None else aa.to(device),
-                    None if bb is None else bb.to(device),
-                ),
-        )
+    def render():
+        with torch.no_grad():
+            return render_endpoint_runs(
+                src, conv, light, a, b,
+                forward_components=lambda source, mass, foreground, aa, bb:
+                    _forward_measurement_components_with_explicit_amplitudes(
+                        operator, source.to(device), mass.to(device),
+                        None if foreground is None else foreground.to(device),
+                        None if aa is None else aa.to(device),
+                        None if bb is None else bb.to(device),
+                    ),
+            )
+    # Cache only the maintained prepared, ordinary CPU forward path. Historical
+    # unprepared, source-plane and non-CPU modes retain the original rendering.
+    from forward_operator import StrongLensingOperator_Multi
+    if prepared_identity is not None:
+        from utils.post_eval_numeric_reuse import _arrays
+        from utils.numerical_cache import _identity
+        from utils.mass_fit_cache import _bytes
+        prepared_digest = hashlib.sha256(_bytes(_identity(_arrays(prepared_identity)))).hexdigest()
+        fingerprints.append(dict(path=str(prepared_path) if prepared_path is not None else None,
+                                 sha256=prepared_digest, kind="restored_prepared_forward_state"))
+    if (endpoint_cache is not None and prepared_identity is not None
+            and torch.device(device).type == "cpu"
+            and type(operator) is StrongLensingOperator_Multi
+            and not operator.source_planes_enabled
+            and not operator.source_likelihood_uses_external
+            and not operator.lens_light_likelihood_uses_external
+            and bundle["samples"].get("y") is not None):
+        # Validate the same per-run physical shape contract even on a hit.
+        for run in range(len(run_ids)):
+            foreground = None if light is None else light[run]
+            operator._validate_semantic_shapes(src[run], conv[run], foreground)
+            operator.validate_tensor_geometry(source=src[run], convergence=conv[run], lens_light=foreground)
+        expected = tuple(bundle["samples"]["y"].shape)
+        if expected[:2] != tuple(src.shape[:2]):
+            raise ValueError("DAPS and final measurement run/sample axes disagree")
+        from utils.numerical_cache import numerical_function_policy
+        components = endpoint_cache.get_or_compute(
+            inputs=dict(render_policy=numerical_function_policy(_load_daps_endpoint_views),
+                        operator_config=config["task"]["operator"],
+                        prepared=prepared_identity, handoffs=[v["sha256"] for v in fingerprints],
+                        sample_ids=bundle["identity"]["sample_ids"], run_ids=run_ids,
+                        source=src, convergence=conv, lens_light=light, amp_a=a, amp_b=b,
+                        window=operator.window, physical_buffers=dict(operator.phys.state_dict())),
+            expected_shape=(expected[0]*expected[1], *expected[2:]), compute=render)
+    else:
+        components = render()
     shape = src.shape[:2]
     # Only retain the DAPS endpoint views consumed by the shared evaluator.
     # Copying the final samples dict keeps original endpoint tensors alive and
@@ -555,6 +595,8 @@ def post_eval_global(
     from time import perf_counter
     snapshot_started = perf_counter()
     if stage == "daps":
+        from utils.post_eval_numeric_reuse import DapsEndpointCache
+        endpoint_cache = DapsEndpointCache(root/"evaluation"/"post_eval_cache"/"daps_endpoint")
         # Build the operator lazily from the first original bundle.  Loading and
         # replacing each bundle in one pass avoids simultaneously holding full
         # canonical and DAPS endpoint collections in RAM.
@@ -564,7 +606,7 @@ def post_eval_global(
             if operator is None:
                 operator_cfg = dict(bundle["config"]["task"]["operator"], device=str(device))
                 operator = get_operator(**operator_cfg)
-            return _load_daps_endpoint_views(path, bundle, operator, device)
+            return _load_daps_endpoint_views(path, bundle, operator, device, endpoint_cache=endpoint_cache)
     else:
         materialize_daps = None
     loaded, collection_info, snapshot = load_post_eval_snapshot(
@@ -574,6 +616,8 @@ def post_eval_global(
     log_post_eval_memory("bundle snapshot loaded")
     phase = "bundle snapshot load/DAPS materialization" if stage == "daps" else "bundle snapshot load/validation"
     print(f"[post_eval timing] {phase}: {perf_counter()-snapshot_started:.3f}s", flush=True)
+    if stage == "daps":
+        print("[post_eval DAPS endpoint cache] " + json.dumps(endpoint_cache.summary()), flush=True)
     out_root = resolve_evaluation_output(root, output_root, snapshot)
     if stage == "daps":
         if output_root is None:
@@ -619,6 +663,17 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
         n_panel, measurement_mode, chunk, sample_indices_txt, rank_jitter, global_filter_mode,
         hlr_filter_mode, discard_gt_hlr_below_arcsec, pa_max_gt_axis_ratio, mass_window_comparison,
         publication_qc, publication_qc_only, temporary_array_dir):
+
+    from time import perf_counter
+    phase_started = perf_counter()
+    phase_times = {}
+
+    def finish_phase(name):
+        nonlocal phase_started
+        now = perf_counter()
+        phase_times[name] = now - phase_started
+        phase_started = now
+        print(f"[post_eval timing] {name}: {phase_times[name]:.3f}s", flush=True)
 
     # Keep the historical tuple layout used below, but sort using explicit
     # global sample identity instead of assuming start_idx is the only identity.
@@ -1169,6 +1224,7 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
     from utils.numerical_cache import NumericalCache, cached_numeric_call
     from importlib.metadata import version, PackageNotFoundError
     from time import perf_counter
+    finish_phase("population assembly and setup")
     evaluation_started = perf_counter()
     numerical_cache = NumericalCache(root/"evaluation"/"post_eval_cache"/"metrics",
         owners=("eval.py", "utils/image_metrics.py", "utils/lensing_quantities.py",
@@ -1189,6 +1245,7 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
         chunk_size=max(1, int(chunk)), sample_ids=abs_ids_sorted,
     )
     log_post_eval_memory("after bounded image metrics")
+    finish_phase("image metrics")
 
     kwargs = dict(
         results=results,
@@ -1225,7 +1282,10 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
     kwargs["discard_gt_hlr_below_arcsec"] = float(discard_gt_hlr_below_arcsec)
     kwargs = _maybe_add_sample_ids(kwargs, abs_ids_sorted)
 
-    out = evaluate_runs_select_and_summarize(**kwargs)
+    from utils.post_eval_numeric_reuse import legacy_numerical_cache
+    legacy_cache = legacy_numerical_cache(root/"evaluation"/"post_eval_cache"/"legacy_metrics")
+    out = evaluate_runs_select_and_summarize(**kwargs, numerical_cache=legacy_cache)
+    finish_phase("legacy evaluation and rendering")
     log_post_eval_memory("after legacy scalar selection")
 
     chi2_best_run_per_sample = np.asarray(out["best_run_idx"], dtype=int)
@@ -1271,7 +1331,9 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
         chi2_per_valid_all=out.get("chi2_per_valid_all"),
     )
     log_post_eval_memory("after mock recovery metrics")
-    metric_timing = dict(elapsed_seconds=perf_counter()-evaluation_started, **numerical_cache.summary())
+    finish_phase("canonical recovery metrics")
+    metric_timing = dict(elapsed_seconds=perf_counter()-evaluation_started, **numerical_cache.summary(),
+                         legacy=legacy_cache.summary())
     metric_timing_path = output_dirs["provenance"]/"numerical_cache_timing.json"
     metric_timing_path.write_text(json.dumps(metric_timing, indent=2)+"\n")
     artifact_tracker.record_file(metric_timing_path)
@@ -1296,6 +1358,8 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
             root=output_dirs['diagnostics'], stage='mock_publication_qc', default=None)
         if publication_result is None:
             artifact_tracker.preserve_previous_prefix('report/qc')
+
+    finish_phase("publication QC")
 
     # Mirror the maintained observation-production mass compressions on the
     # same canonical selected run.  These are supplementary and never influence
@@ -1330,6 +1394,7 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
             er_selected_arcsec=mock_report_metrics.get("er_selected"),
             artifact_recorder=artifact_tracker.record_result,
         )
+    finish_phase("mass scalars, radial profiles and rendering")
     lens_scalar_diagnostics_path = output_dirs["diagnostics_mass"] / "lens_scalar_diagnostics.json"
     lens_scalar_diagnostics_path.write_text(
         json.dumps(lens_scalar_results, indent=2, sort_keys=True) + "\n",
@@ -1365,6 +1430,7 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
                                  snapshot_id=snapshot["snapshot_id"]),
     )
     artifact_tracker.record_result(mock_report_result)
+    finish_phase("analytical report rendering")
     mock_qc_result = None
     if mode == "joint":
         mock_qc_result = run_nonfatal_postprocess(
@@ -1416,6 +1482,8 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
             artifact_tracker.preserve_previous_prefix("diagnostics/qc_manifest.tsv")
         else:
             artifact_tracker.record_result(mock_qc_result)
+
+    finish_phase("supplementary QC")
 
     # Global selected-run chi2-ranked QC uses the same canonical run index as
     # the report/QC; exact historical chi2-selected products remain under
@@ -1575,7 +1643,13 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
     artifact_tracker.record_file(evaluator_json_path)
     artifact_tracker.record_file(evaluator_table_path)
 
+    finish_phase("ranked QC and report serialization")
+    phase_path = output_dirs["provenance"] / "post_eval_phase_timing.json"
+    phase_path.write_text(json.dumps(phase_times, indent=2)+"\n")
+    artifact_tracker.record_file(phase_path)
+    commit_started = perf_counter()
     artifact_commit = artifact_tracker.commit()
+    print(f"[post_eval timing] artifact commit: {perf_counter()-commit_started:.3f}s", flush=True)
 
     # -------------------------
     # Print summary
