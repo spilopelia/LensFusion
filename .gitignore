@@ -8,6 +8,6 @@ cache/
 logs/
 slurm-*.out
 data/mock/
-data/legacy/
+data/legacy/priors
 *.egg-info/
 .pytest_cache/

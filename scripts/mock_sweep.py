@@ -71,6 +71,7 @@ def submit(path,cfg,execution):
         if array:cmd+=['--array=0-'+str(int(array)-1)]
         if stage=='inference':cmd+=['--gres=gpu:'+str(execution.gpus_per_job)]
         cmd+=[ROOT/'scripts/_internal'/('sweep_'+stage+'.sh'),'--snapshot',path]
+        if execution.get('resource_snapshot') is not None:cmd+=['--execution-snapshot',execution.resource_snapshot]
         result=execute(cmd,capture=True)
         jid=result.stdout.strip().split(';')[0]
         if not jid.isdecimal():raise RuntimeError('Invalid sbatch job ID: '+repr(result.stdout))
@@ -85,13 +86,17 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('stage',choices=['all','submit','precompute','precompute-worker','finalize','inference','post_eval'])
     arguments(p);p.add_argument('--num-images',type=int);p.add_argument('--batch-size',type=int)
-    p.add_argument('--workers',type=int,help='CPU MGE fitting workers')
+    p.add_argument('--workers',type=int,help='CPU MGE fitting workers; may change on resume')
+    p.add_argument('--gpus-per-job',type=int)
+    p.add_argument('--tasks',type=int,help='Number of inference array tasks')
+    p.add_argument('--chunk-size',type=int,help='Post-evaluation processing chunk')
+    p.add_argument('--execution-snapshot',type=Path,help=argparse.SUPPRESS)
     p.add_argument('--resume',action='store_true',help='Resume an unchanged existing campaign')
     p.add_argument('--snapshot',type=Path,help=argparse.SUPPRESS)
     a=p.parse_args()
     if a.snapshot:
-        if any(getattr(a,k) is not None for k in ['config','num_images','num_runs','batch_size','seed','name','trajectory','workers']):p.error('--snapshot cannot be combined with configuration changes')
-        path=a.snapshot.expanduser().resolve();cfg=OmegaConf.load(path);execution=OmegaConf.load(path.parent/'execution_config.yaml')
+        if any(getattr(a,k) is not None for k in ['config','num_images','num_runs','batch_size','seed','name','trajectory','save_dir','sampling_mode']):p.error('--snapshot cannot be combined with configuration changes')
+        path=a.snapshot.expanduser().resolve();cfg=OmegaConf.load(path);execution=OmegaConf.load(a.execution_snapshot or path.parent/'execution_config.yaml')
         if not a.dry_run and a.stage!='post_eval':
             check_assets(cfg,models=a.stage=='inference')
             snapshot(cfg,execution,resume=True,models=a.stage=='inference')
@@ -109,9 +114,23 @@ def main():
             models=a.stage in ['all','submit','inference']
             check_assets(cfg,models=models)
             path=snapshot(cfg,execution,resume=a.resume or a.stage in ['inference','finalize','precompute-worker'],models=models)
-            execution=OmegaConf.load(path.parent/'execution_config.yaml');cfg=OmegaConf.load(path)
+            saved_execution=OmegaConf.load(path.parent/'execution_config.yaml')
+            from scripts._internal.public_config import RESOURCE_KEYS
+            for key in RESOURCE_KEYS:execution[key]=saved_execution[key]
+            cfg=OmegaConf.load(path)
+    for argument,key in [('workers','mge_workers'),('gpus_per_job','gpus_per_job'),('tasks','inference_tasks'),('chunk_size','post_eval_chunk')]:
+        value=getattr(a,argument)
+        if value is not None:
+            if value<1:p.error('--'+argument.replace('_','-')+' must be positive')
+            execution[key]=value
+    if not a.dry_run:
+        import uuid
+        resource_path=path.parent/'provenance'/('execution_'+uuid.uuid4().hex+'.yaml')
+        atomic(resource_path,OmegaConf.to_yaml(execution,resolve=False))
     if a.snapshot and a.dry_run:show(cfg);return
-    if a.stage=='submit':submit(path,cfg,execution)
+    if a.stage=='submit':
+        execution.resource_snapshot=str(resource_path)
+        submit(path,cfg,execution)
     elif a.stage=='all':
         for stage in ['precompute','inference','post_eval']:run_stage(stage,path,cfg,execution)
     else:run_stage(a.stage,path,cfg,execution,array=bool(a.snapshot))

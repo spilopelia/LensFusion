@@ -622,8 +622,57 @@ def _publication_error_label(values, index):
         r'$\Delta f_{\rm frag}$ '+signed(frag,1,.1,3)))
 
 
+def _cached_publication_page(render_kwargs, indices, n_systems):
+    """Select cached canonical images *before* entering the gallery renderer.
+
+    Image arrays are indexed by physical system, unlike scalar geometry options.
+    The original population ranking and canonical run identities stay outside
+    this function and are preserved in the selection tables and captions.
+    """
+    from utils.publication_qc_cache import GT_FIELDS, RUN_FIELDS
+
+    page = np.asarray(indices, dtype=np.int64)
+    if page.ndim != 1 or np.any(page < 0) or np.any(page >= n_systems):
+        raise ValueError("Cached page indices are outside the physical system range")
+    local = {}
+    for name, value in render_kwargs.items():
+        if value is None:
+            local[name] = None
+        elif name in RUN_FIELDS:
+            if value.shape[1] != n_systems:
+                raise ValueError(f"Cached field {name} does not match sample count")
+            # Cache is [one canonical run, systems, ...]. Read only page rows.
+            local[name] = np.asarray(value[:, page])
+        elif name in GT_FIELDS and name not in ("sigma", "eval_mask"):
+            if value.shape[0] != n_systems:
+                raise ValueError(f"Cached field {name} does not match sample count")
+            local[name] = np.asarray(value[page])
+        elif name in ("sigma", "eval_mask"):
+            arr = np.asarray(value)
+            # A shared HW map is never a system batch, even when H == N.
+            # Valid-mask broadcasting gives CHW precedence over NHW when
+            # its leading dimension matches the measurement channel count.
+            measurement = render_kwargs.get("y_n")
+            if measurement is None:
+                measurement = render_kwargs.get("y_gt")
+            channels = measurement.shape[1] if measurement is not None and measurement.ndim == 4 else 1
+            shared_mask = name == "eval_mask" and arr.ndim == 3 and arr.shape[0] in (1, channels)
+            if name == "eval_mask" and page.size == 0 and measurement is not None:
+                # The shared-mask broadcaster intentionally rejects B=0.
+                # Empty publication categories have no pixels to validate.
+                local[name] = np.empty((0, channels, *measurement.shape[-2:]), dtype=bool)
+            elif arr.ndim in (3, 4) and arr.shape[0] == n_systems and not shared_mask:
+                local[name] = arr[page]
+            else:
+                local[name] = value
+        else:
+            local[name] = value
+    return local
+
+
 def generate_publication_mock_qc(*, out_dir, metrics, selected_chi2_raw,
-        selected_nvalid, render_kwargs, config=None, provenance=None, artifact_recorder=None):
+        selected_nvalid, render_kwargs, config=None, provenance=None, artifact_recorder=None,
+        render_run_indices=None, page_local_render=False):
     """Write compact primary galleries and a traceable selection for every page."""
     import csv
     import json
@@ -647,17 +696,38 @@ def generate_publication_mock_qc(*, out_dir, metrics, selected_chi2_raw,
                 if i is not None:
                     labels[i] = (f"{100*row['realized_quantile']:.0f}" if stem == 'ranked' else _publication_error_label(values,i))
             filename = f'mock_qc_{stem}_{page:03d}.png'
+            if page_local_render:
+                # The global metrics still own page selection. Remap only the
+                # renderer's image indices, including empty publication slots.
+                page_indices = list(dict.fromkeys(indices))
+                page_lookup = {global_idx: local_idx for local_idx, global_idx in enumerate(page_indices)}
+                page_images = _cached_publication_page(render_kwargs, page_indices, len(ids))
+                page_runs = np.zeros(len(page_indices), dtype=np.int64)
+                page_chi2 = np.asarray(selected_chi2_raw)[page_indices]
+                page_nvalid = np.asarray(selected_nvalid)[page_indices]
+                page_labels = {page_lookup[i]: label for i, label in labels.items()}
+                page_slots = [None if r['index'] is None else page_lookup[r['index']] for r in page_rows]
+                render_indices = list(range(len(page_indices)))
+            else:
+                page_images = render_kwargs
+                page_runs = runs if render_run_indices is None else render_run_indices
+                page_chi2 = selected_chi2_raw
+                page_nvalid = selected_nvalid
+                page_labels = labels
+                page_slots = [r['index'] for r in page_rows]
+                render_indices = indices
             rendered = plot_chi2_ranked_grid(root=root, out_name=filename,
-                best_run_per_sample=runs, chi2_per_sample=selected_chi2_raw,
-                valid_pixel_count_per_sample=selected_nvalid,
-                sample_indices=indices, n_samples=len(indices), sort_selected_by_rank=False,
-                row_labels=labels, rank_column_title='Percentile' if stem=='ranked' else 'Errors',
+                best_run_per_sample=page_runs,
+                chi2_per_sample=page_chi2,
+                valid_pixel_count_per_sample=page_nvalid,
+                sample_indices=render_indices, n_samples=len(render_indices), sort_selected_by_rank=False,
+                row_labels=page_labels, rank_column_title='Percentile' if stem=='ranked' else 'Errors',
                 rank_column_width_ratio=.4 if stem=='ranked' else 1.05,
                 rank_text_fontsize=7, rank_column_title_fontsize=7, rank_text_linespacing=1.5,
-                publication_title=title, publication_slots=[r['index'] for r in page_rows],
+                publication_title=title, publication_slots=page_slots,
                 publication_group_break=next((j for j,r in enumerate(page_rows) if j and r['subgroup'] != page_rows[j-1]['subgroup']),None),
                 separate_format_dirs=True, show_psnr=cfg['show_psnr'], psnr_fontsize=5,
-                light_display_mode='shared_pair_peak', invalid_pixel_color=None, **render_kwargs)
+                light_display_mode='shared_pair_peak', invalid_pixel_color=None, **page_images)
             table = root/(Path(filename).stem+'.selection.tsv')
             records = []
             for row_num, r in enumerate(page_rows,1):

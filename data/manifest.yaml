@@ -1,9 +1,6 @@
 source_archive_sha256: 8b1692790ca551494c21858a03aaa5b8de848c084ec047e26144bf8e66ee302d
 mock_split: random_subhalo_resplit_seed42
 download_urls: null
-slacs_repository:
-  url: null
-  revision: null
 assets:
   mock/lenses.h5:
     original: random_subhalo_resplit_seed42/test_camera_complete.h5
@@ -27,3 +24,4 @@ assets:
     original: observation_slacs_gold_reprocessed
     filter: F814W
     download_url: null
+slacs_local_source: /home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed

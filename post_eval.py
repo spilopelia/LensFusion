@@ -1021,6 +1021,22 @@ def _evaluate_loaded_snapshot(*, root, out_root, loaded, collection_info, snapsh
         for path in tracker.previous.artifacts:
             if not path.startswith('report/qc/'):
                 tracker.preserve_previous_prefix(path)
+        # Retain only the canonical image run per system for notebook jitter
+        # refreshes. The full bundle arrays are already loaded here, so the
+        # cache is produced once without another inference-bundle traversal.
+        from utils.publication_qc_cache import save_canonical_cache
+        cache_kwargs = dict(source=gt_source_all, convergence=gt_conv_all,
+            gt_lens_light=gt_lens_light_all, y_gt=gt_y_all, y_n=y_n_all,
+            gt_y_source_only=gt_y_source_only_all, full_src_samples=src_samples_eval,
+            full_conv_samples=conv_samples_all, full_lens_light_samples=light_samples_eval,
+            full_y_samples=full_y_samples_saved,
+            full_y_source_only_samples=full_y_source_only_saved,
+            sigma=sigma_all, eval_mask=eval_mask_all, sampler_label="LensFusion",
+            panel_mode="joint", fov_source_arcsec=float(operator.source_fov),
+            fov_conv_arcsec=float(operator.kappa_fov), fov_light_arcsec=float(operator.lens_light_fov),
+            fov_meas_arcsec=float(operator.image_fov))
+        save_canonical_cache(out_root, snapshot, saved_metrics,
+            raw.cpu().numpy(), nvalid.cpu().numpy(), cache_kwargs)
         result = render_publication_qc(saved_metrics, raw.cpu().numpy(), nvalid.cpu().numpy(), tracker)
         tracker.commit()
         return dict(output_root=str(out_root), publication_qc=result)

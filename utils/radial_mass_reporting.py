@@ -73,7 +73,7 @@ def paired_radial_bounds(prepared, reference, field, *, min_finite=2):
 
 
 def render_radial_structure(prepared, *, system_id=None, width_mm=178, individual_label="System medians", min_finite=2, show_individual=True, reference=None, figure_title=None):
-    """Full-width 1x3 paper layout; Shared 0.3–2.0 R_E display; contours retain finite support."""
+    """Full-width 1x3 paper layout; Shared 0.3–1.8 R_E display; contours retain finite support."""
     if reference is not None and system_id is not None:
         raise ValueError('Direct radial comparison is population-only')
     color = MEDIAN_COLOR
@@ -115,7 +115,7 @@ def render_radial_structure(prepared, *, system_id=None, width_mm=178, individua
                                     minimum_support=radial_support_minimum(item['sample_count'],min_finite=min_finite))
             # Never extrapolate the saved first point (currently 0.3 R_E).
             ax.set(xlabel=r'$\theta/\theta_{\rm E}$', ylabel=label,
-                   xlim=(.3, 2.))
+                   xlim=(.3, 1.8))
             ax.set_xticks([.3,.6,1.,1.4,1.8])
             if field == 'pa_twist':
                 ax.axhline(0., color='0.65', lw=.6, zorder=.8)

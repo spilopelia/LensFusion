@@ -1,0 +1,952 @@
+[
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0008/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0008/f814W/cutout_cr_mask.fits",
+    "sha256": "c6ebe5452285b8d384c52903151a7202cd2013cc449f23fa1d30f8c8714b169b"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0008/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0008/f814W/cutout_cr_noise.fits",
+    "sha256": "7f3e25653f6b6a416d2cd7df80a6d4cf1def29db2dec185539092b9dd997463e"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0008/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0008/f814W/cutout_cr_psf.fits",
+    "sha256": "ce421d885d21ce7629ca0221b428a594bf9a31b4c05e423d0bd5ea05d4ffb4d1"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0008/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0008/f814W/cutout_cr_sci.fits",
+    "sha256": "e7d4edb28b59568dc8827d811147024edd7e2ef648c0340ba4792c3926034036"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0008/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0008/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "6a0cc79180255a0f81b31db6a7376fff61b4318657869cced93e9d576c242d80"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0029/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0029/f814W/cutout_cr_mask.fits",
+    "sha256": "cf3026459d955ddc78956adb11eb9ec28c6c2d00bbe62c09215396527b12484f"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0029/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0029/f814W/cutout_cr_noise.fits",
+    "sha256": "cfd4e1843cc586139a4faea4f7767660e63bd9c8839ab5899d3a3d1414d08b3c"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0029/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0029/f814W/cutout_cr_psf.fits",
+    "sha256": "4afc3d157802b2538096dad1d702d8a5ee22d06176aae15aebd4b237446e8bcb"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0029/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0029/f814W/cutout_cr_sci.fits",
+    "sha256": "3619001f8e07c4873c2923d1b5933937a415d1d76b44ad3dae5ed6bac6ce8b76"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0029/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0029/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "0195acbe779286dcc10c7fef6f71513ff0011500d96f0538b4db172c16e53712"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0157/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0157/f814W/cutout_cr_mask.fits",
+    "sha256": "5026c86ac6404544d8fd51ad818ddb67c0e37672d93497e1fbe384314dad5aec"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0157/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0157/f814W/cutout_cr_noise.fits",
+    "sha256": "5c75f8a670374cc64785eb512e52f15f0cec3b065a2bad3687b761c418a0ecfe"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0157/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0157/f814W/cutout_cr_psf.fits",
+    "sha256": "59382d3d73d9b73cc1c642934bb8c0778f0aa0d4baecd35c94a252e8d704d229"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0157/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0157/f814W/cutout_cr_sci.fits",
+    "sha256": "0d6848a6ebadb5bdf06779d9e405bbfae38cb62e953493238a700d60ccc84921"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0157/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0157/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "57dcec933bf30dfbc80175463385acab86d75d912dcce3cbf03d74110bd096cc"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0216/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0216/f814W/cutout_cr_mask.fits",
+    "sha256": "b751e06fc65607ded8a5bd3afb097385ca85382d66ee6b18c46b0da428677057"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0216/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0216/f814W/cutout_cr_noise.fits",
+    "sha256": "4a6a770dcd8362156a5408b110bef5309e6e4a0bb96fbe12433a9017a3acc45b"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0216/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0216/f814W/cutout_cr_psf.fits",
+    "sha256": "632eef5cb54eff4ad22d1b7720e9b414288c28bdbe8331abee14521ad76f50e2"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0216/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0216/f814W/cutout_cr_sci.fits",
+    "sha256": "0bac521b9df4f817d336c7b30edc59d52f269aa9060ee0679e43d6be1bb35a12"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0216/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0216/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "8a2230bf8f4cd208ed97fffa273318f74bdd3d4dd41872d19198f3cd2b335f5a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0252/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0252/f814W/cutout_cr_mask.fits",
+    "sha256": "ba6055a9626218e14c23757e9406ce5298ded1a157e58ddf60b299847ee8b439"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0252/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0252/f814W/cutout_cr_noise.fits",
+    "sha256": "eef30743bf1a19d18c1019fbc882a454e470a894085a3e09fb8787afc017356c"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0252/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0252/f814W/cutout_cr_psf.fits",
+    "sha256": "a98df8e891b7083d5858b3ccc363065e3e8a4834f099e4b58065c9b6d7cc77bf"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0252/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0252/f814W/cutout_cr_sci.fits",
+    "sha256": "7d67027f0ab615b7257b59b5dec0e577291cd5e1812a6f115a8625b7e9e834cd"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0252/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0252/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "397dfae903c78e94b3e866721746c23d47783d570c4945d79a60913e90318816"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0330/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0330/f814W/cutout_cr_mask.fits",
+    "sha256": "d2dea274fc5407169b7509aae9367c7fb4dd39421f491291a02e0cc48f3db341"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0330/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0330/f814W/cutout_cr_noise.fits",
+    "sha256": "c33d6d8e89e34a79d3c87969ac31f0bd9376d7d5c799cf191674b06d758926c3"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0330/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0330/f814W/cutout_cr_psf.fits",
+    "sha256": "507d59f51e18889347a7aceb417fa57ff32b052b7a74971795fbefff374540da"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0330/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0330/f814W/cutout_cr_sci.fits",
+    "sha256": "9aa853fd2e5b33355e0e64ca6dd29fba7c861394ad987f0e06995766155935e1"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0330/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0330/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "1681efea2e3872699612a793bcdfffec7803ae6e027586defd4ffdeff08add0b"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0728/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0728/f814W/cutout_cr_mask.fits",
+    "sha256": "14cc21839694a14ae3ecd49f3de39e19074ceaaa3c1fc714d41ca4cece01a98a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0728/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0728/f814W/cutout_cr_noise.fits",
+    "sha256": "edeb689507cd78dec9a6a9b5cca81b5736d6e122e36b9ffe83d771ebab3cd690"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0728/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0728/f814W/cutout_cr_psf.fits",
+    "sha256": "0e522142f3a9d0b04008055befcde98fd8a09da2f8e3beee6214f5ad86d81d6d"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0728/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0728/f814W/cutout_cr_sci.fits",
+    "sha256": "9dcfae2140ac73dff06f2bacb8bd2d3af5ad0266c9316d755fbf61a052460b74"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0728/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0728/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "446d5ee9e4c6a00ed53af7699db8bbb95e9e757e0bc8a649a00378d8311821be"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0737/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0737/f814W/cutout_cr_mask.fits",
+    "sha256": "33e87916bec309eeaf5b4bde73d6be86f34276e09e3fe0dd43ae1876d2874b7f"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0737/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0737/f814W/cutout_cr_noise.fits",
+    "sha256": "a21b6853d725d4a9786057794127dd4500f607c63bd1c43ff0890aed026b479e"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0737/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0737/f814W/cutout_cr_psf.fits",
+    "sha256": "525bc4511081c0a9b3f9bb2894dc63fb5cfcd6016da85b156b9e0977b96d13c4"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0737/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0737/f814W/cutout_cr_sci.fits",
+    "sha256": "aeeade91ec44fe8142cf7deaaf6664fa0a5def61cc74ca5398053bb0612476fb"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0737/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0737/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "8f09ec75fc206620ebed271295d6605f5d6793fa25fb222bdbbfcba6c95069cf"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0822/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0822/f814W/cutout_cr_mask.fits",
+    "sha256": "d205f785628b2392c191e710cd9e71df67fd8d3ed5c2a84d9e415a9b6da12091"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0822/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0822/f814W/cutout_cr_noise.fits",
+    "sha256": "215de2cdc9b6c87e6c7baf57c80448552cebdf22be56411cffc6d29f074cf57e"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0822/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0822/f814W/cutout_cr_psf.fits",
+    "sha256": "8f40c665dfd737a6c8700cf333981d502aecf4577dfb497e89df9259079f8435"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0822/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0822/f814W/cutout_cr_sci.fits",
+    "sha256": "e83bc739495c520ce88f6682ac29df7719298b2f8128cd1d07d23b11bd760664"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0822/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0822/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "6ef4c0f17d29d35c721479233c9632da6bb148f1d92e7b029f9b622224f4eaed"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0841/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0841/f814W/cutout_cr_mask.fits",
+    "sha256": "360549c85530d336b188e570e735bf08fcb53d728a88dabeb48e2249c6b4b115"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0841/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0841/f814W/cutout_cr_noise.fits",
+    "sha256": "a4a952398be60142d5dd99a857345a549e5e9d74ab129b159ded224a79766caf"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0841/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0841/f814W/cutout_cr_psf.fits",
+    "sha256": "7c00aec1da63c98e790065a2182ae8f960a9bb433bbbc3486d3ea49955b001e2"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0841/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0841/f814W/cutout_cr_sci.fits",
+    "sha256": "ac0eb3d40319f7dbd6cdc0783c85a885066c585943b7f17cb88e28a58770d656"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0841/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0841/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "3e1357adce4df37855c909bb6051dbc8071927917310d1b35bbc171c65afdf96"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0903/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0903/f814W/cutout_cr_mask.fits",
+    "sha256": "79d5f55484e0d937142b472ea72e454bc149bc004cd9bd0597d788280f21e413"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0903/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0903/f814W/cutout_cr_noise.fits",
+    "sha256": "d92048a8b84e8febb9034710b5bcdbc15ebdcf9b3f5edf8670dbd63dcbc8a29b"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0903/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0903/f814W/cutout_cr_psf.fits",
+    "sha256": "3a5fa91a2603a5c21a89aac41340d31344e911b3b7e34da7eb5bd01ed3bee08f"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0903/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0903/f814W/cutout_cr_sci.fits",
+    "sha256": "d8eed02619c83d7273f0bb068a4d6e1119b1007f5e417bc1656092136bdcb32c"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0903/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0903/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "55f69f44200db2f190bba423401813b21a21942bf34fde684a73e9da32245f0c"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0912/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0912/f814W/cutout_cr_mask.fits",
+    "sha256": "f99a25fe3ed3180c3dda1aa026c059321d5b2de68e4cb8a198fca0694f61b75e"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0912/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0912/f814W/cutout_cr_noise.fits",
+    "sha256": "55e6a261db8ca868ac030f0643d36eb14af2fef0d30f389bab126d36d94f2fbc"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0912/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0912/f814W/cutout_cr_psf.fits",
+    "sha256": "b3df7ff279c4cd0a704d8cce09961fc9736fea7202282de46bb7ab4006266757"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0912/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0912/f814W/cutout_cr_sci.fits",
+    "sha256": "afa74d5d40c6d02f751e92eec80fa9f57e72b5eecb4bf12d57956aa116cd7c91"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0912/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0912/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "d6cc82628c3d8d618edf2b4601ca526bd8884ed0dbf3675b8e522d59718a9331"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0936/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0936/f814W/cutout_cr_mask.fits",
+    "sha256": "5bcddb9be57b6623d5cd7a651b52a7c58ab378bf60cade5aff2a48fcb1857d7b"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0936/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0936/f814W/cutout_cr_noise.fits",
+    "sha256": "da2deecd1513b293886962b59d4a49c48ea3565aa8a87e7c75dad82cb25d8681"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0936/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0936/f814W/cutout_cr_psf.fits",
+    "sha256": "e5df8e7dc06e550c8ce2a36edcfe1f2cac0f3ef80a106165c1c1add6f0d09068"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0936/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0936/f814W/cutout_cr_sci.fits",
+    "sha256": "aa6377cb5fd8c1a34ee0365553d101944090353f20966d666eb74df1671fbca7"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0936/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0936/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "7c216c54c1ed2b3754fc44177ed920184219b0c0efad2dd82837ea609ed4b03a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0946/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0946/f814W/cutout_cr_mask.fits",
+    "sha256": "298947376a33af011c95656c47fb53b87d1010edfe9d6340c68e0ff4b4fe0182"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0946/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0946/f814W/cutout_cr_noise.fits",
+    "sha256": "425269bb3aeea144f33b84bff5c159e1d29edb2ada449ca07da99dea99eae5ef"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0946/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0946/f814W/cutout_cr_psf.fits",
+    "sha256": "c2b6cf5e2ea59ff7b3a2e7c798bf965770d8f1d24655dc222c76b0c9fc07964d"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0946/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0946/f814W/cutout_cr_sci.fits",
+    "sha256": "3506906106189993e6a0a4197dc387d77e9af2bd2c03323c3a0beb7dd1a63a50"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0946/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0946/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "d284967a26c20fcbc810e78e8aad3e63f775e253002634fe1f8f9aa4090e922b"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0956/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0956/f814W/cutout_cr_mask.fits",
+    "sha256": "20177cd4a48e0aee8faafc1f676e9da95fcc9559c1904622f6f945dfa7c58cca"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0956/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0956/f814W/cutout_cr_noise.fits",
+    "sha256": "c07fa19f81909aa1a4058f97293e0d90fd74a5f82b256f01e687a89ea7e696b9"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0956/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0956/f814W/cutout_cr_psf.fits",
+    "sha256": "f51e00ae8b013573ca9de04e67de6d9eec57b052ffed31c439f8e7ec468ae114"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0956/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0956/f814W/cutout_cr_sci.fits",
+    "sha256": "63c2ac4e4faf101c6287f57459dcb85f828c12553b5dde218e7fbc0fdead4882"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0956/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0956/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "437dadf2b78fd27b6b62c1d1f70e85fd6a4f75843c01e0fbf24250cc171f381b"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0959/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0959/f814W/cutout_cr_mask.fits",
+    "sha256": "4864810eb38acba85f060af784040be5998170b9e59099204ba7d589fe53ec46"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0959/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0959/f814W/cutout_cr_noise.fits",
+    "sha256": "58570bbca83ba9985281ae8d842dc4040ce2a17b65db608a1f1be7f7504d7509"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0959/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0959/f814W/cutout_cr_psf.fits",
+    "sha256": "ddf75072ed5197a9fcb772f2485bec4576f171c62af17d1b26ff68df2f4a139f"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0959/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0959/f814W/cutout_cr_sci.fits",
+    "sha256": "e17a37320bd6eb5eda680205d720f0f96555454fc32d652a350d7eda7fe151cb"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs0959/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs0959/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "f9fa111a2b3b8c43cad3f051cf36c1df301587998cdcfc8b29ef19f2b8ddfc24"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1020/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1020/f814W/cutout_cr_mask.fits",
+    "sha256": "4ae7947a9de2528845baa6ba1dba59e118b50c5da552e44a66e491f44c03b8ae"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1020/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1020/f814W/cutout_cr_noise.fits",
+    "sha256": "1bd6b91f313e1e71d0623a581d1d17ab730bea326fcca3430d646bf95d047f0d"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1020/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1020/f814W/cutout_cr_psf.fits",
+    "sha256": "0b33671aaab83a069eba7a30326f7c38c377b1fbcd2951b5bc2939f514072089"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1020/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1020/f814W/cutout_cr_sci.fits",
+    "sha256": "5d1414ee813bcf36c0be652f603df1fc01ef90464db8af1c2f2e98da1a2e55fa"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1020/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1020/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "446a4d1a4f0afefee6b534c5a582032e5df345fd37171d5d5d717ec8e046797f"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1023/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1023/f814W/cutout_cr_mask.fits",
+    "sha256": "a4133c7ab82bfddf22b738696c7708abc41b42c2673b6e265fcab6bc9e9a7641"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1023/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1023/f814W/cutout_cr_noise.fits",
+    "sha256": "329783e35a6c6715b181495f250009b3035a7ac6220531a614ce9d49955f8681"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1023/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1023/f814W/cutout_cr_psf.fits",
+    "sha256": "468313fd8388f96232b70e151cf6db89896fb9d12ec51bcbf51c21b81cd27fe3"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1023/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1023/f814W/cutout_cr_sci.fits",
+    "sha256": "588f1c93a0031b6cfa0ef65101d11beea00edfa41cdd4ccab38673fd7fac3074"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1023/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1023/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "ca507a1e9a9f4c1c25ee23b68478e560ad4c2076aa4884a6922cff387cee7302"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1029/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1029/f814W/cutout_cr_mask.fits",
+    "sha256": "bf76a15b72c966ac21119a31375ef07260bc1415f86f915d4d168c6e00e4009f"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1029/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1029/f814W/cutout_cr_noise.fits",
+    "sha256": "e52a38686c79fa1474fc6bc29131d59079d6e23d01ed476e32938c3927d42062"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1029/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1029/f814W/cutout_cr_psf.fits",
+    "sha256": "65c625ac5d46d4682514b9b7a7cc60e5095f381ce45ecf05ebb96d731e147d16"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1029/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1029/f814W/cutout_cr_sci.fits",
+    "sha256": "740cfe2afd61fb0b6447811f6d10c81cd839fd9a8e5a4cb49f897447d3f71f19"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1029/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1029/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "ac69513b28b44fd1d07fedb732dbcd1dcedced7318a022c6613f1f3e8b446076"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1032/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1032/f814W/cutout_cr_mask.fits",
+    "sha256": "380d20b4bb2c12ced299439a94d31ac61c0e696e95896e0f72da039329e010b1"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1032/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1032/f814W/cutout_cr_noise.fits",
+    "sha256": "d14403414f4c189a4c65c17770dc549172ee4de39edee53e76d7b0036d7d672a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1032/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1032/f814W/cutout_cr_psf.fits",
+    "sha256": "22574b4265a0486a5f6c963748b6a951c7b4556d081c52241e8b4cda810a9b76"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1032/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1032/f814W/cutout_cr_sci.fits",
+    "sha256": "2280a086625924868c6e8016ad3fd5594491175b8772cf9aae54a4a48b0ea31b"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1032/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1032/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "5133500755ed5213026df2b3b375e702506d34cf3fa1d1b73325686c0ec42ac3"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1142/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1142/f814W/cutout_cr_mask.fits",
+    "sha256": "95f0174d79e29dc5645269440b7aed2ba8acc8cf66eeb92d197ab1d54f1c199a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1142/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1142/f814W/cutout_cr_noise.fits",
+    "sha256": "3c7132773a77add423dfd1472dced1903c6802be17b876e459e80c199512ebd1"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1142/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1142/f814W/cutout_cr_psf.fits",
+    "sha256": "d6e30b48071ceea98943349bd0d674cab248bc9d59cb0729d598695700e3f87a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1142/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1142/f814W/cutout_cr_sci.fits",
+    "sha256": "ac9f24ea3f67cae66d9532ce9a960ae40cbed0d1a7f51f0dcdfb8413148a674a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1142/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1142/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "822ab6334f9b8aaba92672c0640b92cfece66e6b01985743dc114a08ffa6ae43"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1143/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1143/f814W/cutout_cr_mask.fits",
+    "sha256": "ed0315dc66727ad4c0b4279ce22101bfe3a9e5def3f91f7220a237fe3cc5e649"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1143/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1143/f814W/cutout_cr_noise.fits",
+    "sha256": "6fabc2a6415ef5742ba49e15afc9ac059908d6f6e9f674516344bbb0ede9f839"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1143/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1143/f814W/cutout_cr_psf.fits",
+    "sha256": "49ead6988f3814ecf2dac1d2152f8e8cb6e10c076285ea65f6bc9f8c04b64cc4"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1143/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1143/f814W/cutout_cr_sci.fits",
+    "sha256": "b07a821b8df5200c46c12d37fb955089c96cf26a9563fdc44c2b3c44ca1cc4f5"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1143/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1143/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "882c393002eef5db6d26f3eec718c08dd4d7dad50b4fa9e4e256979b71b09bcc"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1205/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1205/f814W/cutout_cr_mask.fits",
+    "sha256": "fe4849ae327e75a001c78b5d8d541ef7d885991ce474e8ae595ab6324552dc09"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1205/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1205/f814W/cutout_cr_noise.fits",
+    "sha256": "4df9b85ff983a8548b0e0576cfdd1f9417424672b726649dad224364bfd16c1a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1205/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1205/f814W/cutout_cr_psf.fits",
+    "sha256": "1ba1713ccf0a1ef4f021c713750fc2c3cfc135a10aa5b5018a1ae74015294ae2"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1205/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1205/f814W/cutout_cr_sci.fits",
+    "sha256": "aea324c7537c64565417b1093bdf041cd8e8fe95a9d1d2bff66c9aba2792eeca"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1205/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1205/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "c3a3505ba94e5d6cbc96eb0821384ef62a191f9e4fb8fae8d2f1811f9c2476e5"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1213/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1213/f814W/cutout_cr_mask.fits",
+    "sha256": "8a56ce5232c38b135c0d94ffa4c961a2cb97dac1f739988769f4a0f73fd5a458"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1213/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1213/f814W/cutout_cr_noise.fits",
+    "sha256": "9e776ea6f0f4650e8154a86e945a36541a6009a814d16aad2fee659204a927ea"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1213/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1213/f814W/cutout_cr_psf.fits",
+    "sha256": "5855b1c88822e96400135d869f44f96ebe6013be165b6e7ec3ed9dbdfdcf92e1"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1213/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1213/f814W/cutout_cr_sci.fits",
+    "sha256": "561d22d4417e8bbc9eadfe39d854389abdf213fd13d1e3d03311957c2d4ab2fc"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1213/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1213/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "cd3ca4788a605d309683b5ce426115e7bf37670304a5d4681bed26855d426e8d"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1218/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1218/f814W/cutout_cr_mask.fits",
+    "sha256": "4a367dc151ec0abd5acdc760745c4afc8ba9906856c0edc246a22230a0d49b5c"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1218/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1218/f814W/cutout_cr_noise.fits",
+    "sha256": "b238b622af36ca49dd5dc2be6844962c6ed3379815c960060c2913d209301155"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1218/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1218/f814W/cutout_cr_psf.fits",
+    "sha256": "ff8d1fa755030424ebf0f3cb1f1bf291e1eaad71cc70a98aa9aa37282b0e89b6"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1218/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1218/f814W/cutout_cr_sci.fits",
+    "sha256": "596776469411e3c52da1c7c1ef3844752087720f69b4704b32a1aaaa5cb07d42"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1218/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1218/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "0998d5c52b0588eed2ab1a8365eaa07688fb9ef3bb80af89b3b2207cb6dbd542"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1250/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1250/f814W/cutout_cr_mask.fits",
+    "sha256": "fe47aabfd99fd39ce839f920a8142a7cec39b16267c36f6a86df16c4e34db366"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1250/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1250/f814W/cutout_cr_noise.fits",
+    "sha256": "ee11b2790f30a96fd4583a8df7fa1770df8f7e7d89179a9229c61c625f23db9a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1250/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1250/f814W/cutout_cr_psf.fits",
+    "sha256": "659f90750e9b75791c6b30aad54c33f7b492aa1dd40a535a4797ef4422b75f22"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1250/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1250/f814W/cutout_cr_sci.fits",
+    "sha256": "f995ccb3e550b5bbe6813fb19906db031229b9f972fc40906be59aad1eb786b0"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1250/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1250/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "63bef602db2952e43a0f0ee505fe10a5eebfc4af45b8fcb16d77e1bd6e3ba2a4"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1402/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1402/f814W/cutout_cr_mask.fits",
+    "sha256": "33e699e07fd9f10acb51ec8cd5eef68c6a141dcea1eb80061e35341e239f6b7f"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1402/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1402/f814W/cutout_cr_noise.fits",
+    "sha256": "50efbdf7edb279141a74f44c952730dab76322d7ef10f5ce64a66dbdfa345beb"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1402/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1402/f814W/cutout_cr_psf.fits",
+    "sha256": "50bc80d693b2517d32ca11089ee5345668e2c9112c2677406f192788888843e2"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1402/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1402/f814W/cutout_cr_sci.fits",
+    "sha256": "0d68729fff015805e3731e22a5908839ede155c37dd3ef5b167b3b14e52d2108"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1402/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1402/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "0e29821cd624374019bc483c4802fdce51c46a070967b0642798f8a8942e5289"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1420/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1420/f814W/cutout_cr_mask.fits",
+    "sha256": "5df75c274fa53c813792d179a45e3f9d122169158f93d2f227e16ea7ba6063cc"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1420/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1420/f814W/cutout_cr_noise.fits",
+    "sha256": "e33a640e4c9749536e285472e76ae39d762e8abf6780b56ed153729a6d0e2b5a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1420/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1420/f814W/cutout_cr_psf.fits",
+    "sha256": "a4f8a390b9d72378ab948bab817d490a5ed900f68b717efd1c00e052434a8bff"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1420/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1420/f814W/cutout_cr_sci.fits",
+    "sha256": "25e4bd4008e571084244c9b08c002672aac53bd47bd9412c9da67e80ef66de29"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1420/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1420/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "ab16039dd5875b245f4e2aca74054b75f98b367a8b108aee2a77dfc763ee61e3"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1430/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1430/f814W/cutout_cr_mask.fits",
+    "sha256": "1d1cd6e34cbd87df3b25136259e7e9f14d4b485e35bcb7275d42c416cf0c963b"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1430/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1430/f814W/cutout_cr_noise.fits",
+    "sha256": "e49b9fae054436c8d386195400de057d2d99d4625d53e9e323625b81560928ba"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1430/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1430/f814W/cutout_cr_psf.fits",
+    "sha256": "052b83fb2a81ac654678e4c01658c87c91495e41a457a75ed0595d605581a51c"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1430/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1430/f814W/cutout_cr_sci.fits",
+    "sha256": "8045a27f9d201251a1c3754e4ecd1c42a7c900586fbd2755b3724edd9c61fca6"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1430/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1430/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "c6ddec208691f592211351fe30328bf900cf22bb468eae05c2ece13724d4ae58"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1432/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1432/f814W/cutout_cr_mask.fits",
+    "sha256": "9200f7fe34e9555a9bf9ee69802cf69217ef6a020266ca39475175efb4c6ad72"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1432/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1432/f814W/cutout_cr_noise.fits",
+    "sha256": "648916d589c0f86ffcd2889bce3bc7e9412b6b85eae61da214bb9484dd90738c"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1432/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1432/f814W/cutout_cr_psf.fits",
+    "sha256": "483a118e36e2f5bab84d287b73315d2e5ad07dc4faf06d5761f22d0d9ff97a18"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1432/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1432/f814W/cutout_cr_sci.fits",
+    "sha256": "45927d69eb239caffc5374897cfc0acab9df3547e3a64e88bca91851fbfee021"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1432/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1432/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "fcb96e1b72e6d903d9830c64abbeb5dceaf38dbac7a47b211ff4cef9f4bc0345"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1451/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1451/f814W/cutout_cr_mask.fits",
+    "sha256": "a025071d596f9d4af81640a2a45bf40e58439d4e6cc560c7840ae0aa9f5a9b1f"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1451/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1451/f814W/cutout_cr_noise.fits",
+    "sha256": "08e92d18537d503e68d20de17ea4ba13fb00261549ccbac4fbe53a3f0700eaa1"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1451/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1451/f814W/cutout_cr_psf.fits",
+    "sha256": "843f49d07133af09c982c3be73163115f00d5f11fd793f296406dd1227ddcdef"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1451/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1451/f814W/cutout_cr_sci.fits",
+    "sha256": "a9722e37a3b1a5211fe77088524a98e7c7040cccc5f11c413de0985f1a2de385"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1451/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1451/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "8e1b4dd8a9b5a88629a01226489cf7e7e635e71c08902c8cf6efe604a5fb42c6"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1525/f814W/cutout_cr_mask.fits",
+    "sha256": "828e1d1b2d5cee16a7eb2ba187936b6b28dc0ecd7605d5569a6dd4ec0a6683b4"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1525/f814W/cutout_cr_noise.fits",
+    "sha256": "18c21ce37a6a0c8b80f2fab19f68746c786a4b6afab1c4b8a4b15c08972f2ff7"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1525/f814W/cutout_cr_psf.fits",
+    "sha256": "1db24b168ddd96fcfea2bc8049ddc2d3233dcce1bd70403b7520b3b836bfa0a4"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1525/f814W/cutout_cr_sci.fits",
+    "sha256": "32ac66fe77fa6a9b1a86a587092cdf4b56366f62c8327e6dbb7c2706f77c4ef6"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1525/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1525/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "0b56dd748e82f7b77fe04c92f914f1708d6048cbb2c4662eb8d43dc70563c4de"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1627/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1627/f814W/cutout_cr_mask.fits",
+    "sha256": "5093715ccd334bd72bf4d2bd4e35ff13de18767f9c471bc60657b59aa0710374"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1627/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1627/f814W/cutout_cr_noise.fits",
+    "sha256": "99e82592729c2d7c25c7b3f0008af68aa181427701e7e78b7ce96842ae628465"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1627/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1627/f814W/cutout_cr_psf.fits",
+    "sha256": "952b15efd10e8db3ee3656d79fb9ef347e20faab728af585e4776b771105f785"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1627/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1627/f814W/cutout_cr_sci.fits",
+    "sha256": "baa8ad033a51a2302acf5b5a8f67dc2a925a4d752c7fe06b1893143ae1769093"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1627/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1627/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "247a3c3370fcaf30a1fe476e6fb550c5ea5b2f02f98cc66c6c8dde4c4e7da63d"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1630/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1630/f814W/cutout_cr_mask.fits",
+    "sha256": "43028389b02c7a624aefc954b324617c0bebf6941d94d2b8c57cacc88bc4fe2e"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1630/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1630/f814W/cutout_cr_noise.fits",
+    "sha256": "df5b04ba299d89ce1358ef5eab0c53c405f6bd76fc885d4828b30d075ed9d92d"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1630/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1630/f814W/cutout_cr_psf.fits",
+    "sha256": "75d5dd127de438fbd119043bbe0b4f2c130b9153b19d793a108f83c5eec0796f"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1630/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1630/f814W/cutout_cr_sci.fits",
+    "sha256": "b35199005d12b43365ef43938bfc29b5ab9f4a5253b7e33575708afcf352e608"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs1630/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs1630/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "7dab88d63dfe163b913684ea7dc05b39f2505fb965501361b5a57c764c9b8be2"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2238/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2238/f814W/cutout_cr_mask.fits",
+    "sha256": "21bed6d877323dff80ed8e53b8e4ceed762200426aa6adc3ce8b261457dba266"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2238/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2238/f814W/cutout_cr_noise.fits",
+    "sha256": "718d418c8928ec718f7578793bc20f02d8e0f83cd4783c852054e8020b1f994d"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2238/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2238/f814W/cutout_cr_psf.fits",
+    "sha256": "f7a1e34554fd28aaa79204c20343b83dc49247ceffb30a241e34c17c6c7397ac"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2238/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2238/f814W/cutout_cr_sci.fits",
+    "sha256": "b54e0db0bcdb23a5246da96f629717fa71118bed57a67d39e2725b7bc3ac013a"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2238/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2238/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "bbd03591bc686c580efee8d5158eb576e1f642d0a9e0a0abd1d02b3be9f358c5"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2300/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2300/f814W/cutout_cr_mask.fits",
+    "sha256": "ecc18f9cbafa6ea0826c003d3e4195b4b64dd3702f3964e1c34245bf3304d064"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2300/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2300/f814W/cutout_cr_noise.fits",
+    "sha256": "2bac6f02e35119409169a009fe01d3731c5226a53b60f2ac34bdda5963b1d9fc"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2300/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2300/f814W/cutout_cr_psf.fits",
+    "sha256": "99db07e24ffb1b8b9ac4e2cb9e8a3c047c6bd5cc0ecc23ce169ff7856198704c"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2300/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2300/f814W/cutout_cr_sci.fits",
+    "sha256": "de2e06ed2dc372be02f63aeb325ea655e0a141c71701293e9f1b95ab04b49e90"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2300/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2300/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "2e8542a622dfcd302c6e792bb5506f310197f1f867c933025cdd947151be3fb8"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2303/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2303/f814W/cutout_cr_mask.fits",
+    "sha256": "21cdb58f9b5ec07597de1eb1c7409613dcd1c38ba134709559a3c42f3853c9af"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2303/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2303/f814W/cutout_cr_noise.fits",
+    "sha256": "cd3ea91aa503a12a256e56a6d74a129332797a85afd8f4aa1f2d0972130e2bf2"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2303/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2303/f814W/cutout_cr_psf.fits",
+    "sha256": "2ff8624aaa5be49a40a93504365f6eb0c00214ac5be4240a37a1a16d3c341b11"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2303/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2303/f814W/cutout_cr_sci.fits",
+    "sha256": "81c7b00869237e0c01af171238db2ca6fa5c76292e61835c6e8cff2b3b2bf1c9"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2303/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2303/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "b2f76a3206614ea5919c9ad0dbe4d7d5ca447972ad7d7ff54aea3e2e5e4d3956"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2341/f814W/cutout_cr_mask.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2341/f814W/cutout_cr_mask.fits",
+    "sha256": "857a4765621bd74a09fb8117963a47f6a7b3a7391c747b6bc593127967ee71ed"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2341/f814W/cutout_cr_noise.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2341/f814W/cutout_cr_noise.fits",
+    "sha256": "e359d844e871a7e4f7212f164677b9115fb222a680242f73d551667206ea4ccd"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2341/f814W/cutout_cr_psf.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2341/f814W/cutout_cr_psf.fits",
+    "sha256": "b1fe44f5c231c6870cfefa01b4e828255490daec5185facf2c8b712625202bb4"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2341/f814W/cutout_cr_sci.fits",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2341/f814W/cutout_cr_sci.fits",
+    "sha256": "c66a4a803c3c728ac2dadceb6153be1a8695c380a0cbcbd895473ae37e352ee6"
+  },
+  {
+    "source": "/home/user/ckwan1/ml_project/strong_lensing_dataset/observation_slacs_gold_reprocessed/slacs2341/f814W/cutout_cr_sci_arc_mask.npy",
+    "destination": "/home/user/ckwan1/ml_project/lensfusion/data/legacy/slacs/slacs2341/f814W/cutout_cr_sci_arc_mask.npy",
+    "sha256": "fd96958a3e718d6e3854d2adbd2d6175b2f432255d0e34ffb22f511bdc8aebf2"
+  }
+]
