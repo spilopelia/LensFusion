@@ -23,6 +23,7 @@ SUPPLEMENTARY_COLUMN_WIDTH_IN = 3.5
 RECOVERY_CURVE_COLORS = ("#1565D8", "#F57C00", "#159D62")
 CATEGORY_COLORS = (*RECOVERY_CURVE_COLORS, "#9461C9", "#D95A70", "#60788A")
 COUNT_FILL_COLOR = "#E0E4E8"
+SYSTEM_COUNT_LABEL = "Number of systems"
 HISTOGRAM_FILL_COLOR = "#DEE5EB"
 HISTOGRAM_EDGE_COLOR = "#60788A"
 ZERO_COLOR, MEDIAN_COLOR = "#111111", "#D55E00"
@@ -122,7 +123,7 @@ def report_style(func):
 def draw_system_counts(ax, counts, edges):
     """Shared quiet background and right-axis formatting for trend panels."""
     ax.stairs(counts, edges, fill=True, facecolor=COUNT_FILL_COLOR, edgecolor="none", linewidth=0,
-              label="System count")
+              label=SYSTEM_COUNT_LABEL)
     # The secondary right scale owns this border; suppress the primary ticks there.
     for primary in ax.figure.axes:
         if (primary is not ax and primary.get_shared_x_axes().joined(primary, ax)
@@ -152,6 +153,19 @@ def support_legend_handles(axes):
     if any(getattr(ax, "_gt_bin_support", {}).get("regions") for ax in axes):
         return [Patch(**LOW_SUPPORT_STYLE, label=LOW_SUPPORT_LABEL)]
     return []
+
+
+def background_legend_handles(axes):
+    """Keys for actual GT-bin backgrounds, in count then occupancy order."""
+    axes = tuple(axes)
+    count_present = any(
+        SYSTEM_COUNT_LABEL in sibling.get_legend_handles_labels()[1]
+        for ax in axes
+        for sibling in ax.get_shared_x_axes().get_siblings(ax)
+    )
+    handles = ([Patch(facecolor=COUNT_FILL_COLOR, edgecolor="none", label=SYSTEM_COUNT_LABEL)]
+               if count_present else [])
+    return handles + support_legend_handles(axes)
 
 
 def gt_bin_support(x, edges):
@@ -213,7 +227,7 @@ def error_legend_handles(*, threshold=False, shaded=False, axes=()):
     if threshold:
         handles.append(Line2D([], [], color=THRESHOLD_COLOR, lw=1.2,
                               linestyle="-.", label="Recovery boundary"))
-    return handles + support_legend_handles(axes)
+    return handles + background_legend_handles(axes)
 
 
 def separate_joined_ticks(fig, *endpoints):

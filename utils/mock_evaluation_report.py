@@ -31,7 +31,7 @@ from utils.mock_reporting_plotting import (
     report_style, draw_recovery_histogram_column, plot_error_histogram,
     error_histogram_extent, error_legend_handles, finish_paper_figure,
     panel_label, separate_joined_ticks, legend_kwargs, style_axis, PAPER_WIDTH_IN,
-    RECOVERY_CURVE_COLORS, CATEGORY_COLORS, COUNT_FILL_COLOR, DENSITY_CMAP,
+    RECOVERY_CURVE_COLORS, CATEGORY_COLORS, DENSITY_CMAP,
     MEDIAN_COLOR, PERCENTILE_COLOR, PERCENTILE_LABEL, ZERO_COLOR, THRESHOLD_COLOR,
     style_density, density_line, count_colorbar, style_log_ticks,
     SUPPLEMENTARY_WIDTH_IN, SUPPLEMENTARY_COLUMN_WIDTH_IN,
@@ -39,7 +39,7 @@ from utils.mock_reporting_plotting import (
     RADIUS_DISPLAY, MINIMUM_BIN_SYSTEMS, apply_display_axis, view_counts,
     draw_system_counts, FRAGMENTATION_ERROR_BOUNDS, TREND_MARKER_SIZE, share_system_count_axes,
     data_coordinate_display, set_numeric_x_axis, draw_gt_bin_support, gt_bin_support,
-    support_legend_handles, LOW_SUPPORT_FRACTION, LOW_SUPPORT_LABEL,
+    background_legend_handles, LOW_SUPPORT_FRACTION, LOW_SUPPORT_LABEL, SYSTEM_COUNT_LABEL,
 )
 from utils.source_morphology import (
     DEFAULT_SOURCE_COMPONENT_SMOOTHING_SIGMA_PIX,
@@ -1693,8 +1693,8 @@ def _save_recovery_overview(metrics: Mapping[str, Any], out_path: Path, *, show_
     if show_error_row:
         available = {handle.get_label(): handle for handle in
                      error_legend_handles(threshold=True, shaded=True, axes=axes)}
-        # Reading order across rows: median / boundary; percentiles / low support.
-        legend_order = ("Median", "Recovery boundary", PERCENTILE_LABEL, LOW_SUPPORT_LABEL)
+        # Scientific keys first, then the two population-background keys.
+        legend_order = ("Median", PERCENTILE_LABEL, "Recovery boundary", SYSTEM_COUNT_LABEL, LOW_SUPPORT_LABEL)
         handles = [available[label] for label in legend_order if label in available]
         legend = paper_legend(fig, handles=handles, loc="lower center",
                             bbox_to_anchor=(.51, .017), ncol=2, fontsize=6.9, **legend_kwargs())
@@ -2093,9 +2093,9 @@ def plot_recovery_difficulty_axis(
         ax.set_xlim(edges[0], edges[-1])
     draw_gt_bin_support(ax, x_good, edges)
     if show_legend:
-        handles, labels = ax.get_legend_handles_labels()
-        h2, l2 = ax2.get_legend_handles_labels()
-        ax.legend(handles + h2, labels + l2, fontsize=7, loc="best", **legend_kwargs())
+        handles, _ = ax.get_legend_handles_labels()
+        handles = [h for h in handles if h.get_label() != LOW_SUPPORT_LABEL]
+        ax.legend(handles=handles + background_legend_handles([ax]), fontsize=7, loc="best", **legend_kwargs())
 
 
 @report_style
@@ -2144,8 +2144,7 @@ def _save_robustness_overview(metrics: Mapping[str, Any], out_path: Path):
             if handles:
                 break
     handles = [handle for handle in handles if handle.get_label() != LOW_SUPPORT_LABEL]
-    handles += support_legend_handles(axes)
-    handles.append(Patch(facecolor=COUNT_FILL_COLOR, edgecolor="none", label="System count"))
+    handles += background_legend_handles(axes)
     legend = paper_legend(fig, handles=handles, loc="lower center", bbox_to_anchor=(.5, .035),
                         ncol=3, fontsize=6.9, **legend_kwargs())
     finish_paper_figure(fig, title="Recovery in at least one run across the mock population",
@@ -3023,9 +3022,9 @@ def _plot_measurement_sensitivity_curve(
     ax.set_zorder(1)
     ax.patch.set_visible(False)
     draw_gt_bin_support(ax, x_good, edges)
-    handles, labels = ax.get_legend_handles_labels()
-    h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(handles + h2, labels + l2, fontsize=6.5, loc="best", **legend_kwargs())
+    handles, _ = ax.get_legend_handles_labels()
+    handles = [h for h in handles if h.get_label() != LOW_SUPPORT_LABEL]
+    ax.legend(handles=handles + background_legend_handles([ax]), fontsize=6.5, loc="best", **legend_kwargs())
 
 
 def _plot_measurement_fidelity_sensitivity(metrics: Mapping[str, Any], out_path: Path):
@@ -3116,14 +3115,17 @@ def _plot_measurement_fidelity_sensitivity(metrics: Mapping[str, Any], out_path:
         display=_arc_flux_contrast_display(metrics),
     )
 
-    handles = []
-    labels = []
+    unique = {}
     for ax in axes.ravel():
         key = ax.get_legend()
         if key is not None:
-            if not handles:
-                handles, labels = key.legend_handles, [text.get_text() for text in key.texts]
+            for handle, text in zip(key.legend_handles, key.texts):
+                label = text.get_text()
+                if label not in (SYSTEM_COUNT_LABEL, LOW_SUPPORT_LABEL):
+                    unique.setdefault(label, handle)
             key.remove()
+    handles = list(unique.values()) + background_legend_handles(axes.ravel())
+    labels = list(unique) + [h.get_label() for h in handles[len(unique):]]
     legend = paper_legend(fig, handles, labels, loc="lower center", bbox_to_anchor=(.5, .025),
                         ncol=3, fontsize=8, **legend_kwargs()) if handles else None
     for i, ax in enumerate(axes.ravel()):
