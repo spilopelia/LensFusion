@@ -20,9 +20,8 @@ The default MGE backend uses SciPy. For optional PyAutoLens preprocessing, insta
 Use this environment as your notebook kernel. Run Python commands and `sbatch` from the repository root. Run the independent notebooks from `notebooks/`.
 
 ## Data and weights
-
-Place downloaded files at https://doi.org/10.5281/zenodo.
-24577053 as follows, or edit `configs/paths.yaml`:
+Download files at https://doi.org/10.5281/zenodo.24577053
+Place downloaded files as follows, or edit `configs/paths.yaml`:
 
 | Location | Contents |
 | --- | --- |
