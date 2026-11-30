@@ -223,7 +223,7 @@ def _mass_recovery_columns(*, gt_q, rec_q, gt_gamma, rec_gamma,
                & np.isfinite(rec_pa))
     specs = (
         (gt_q, rec_q, None, "Axis ratio", r"Ground truth $q$", r"Reconstructed $q$", r"$\Delta q$", MASS_DISPLAY["q"]),
-        (gt_pa, gt_pa+pa_error, pa_mask, "Position angle", "Ground truth PA [deg]", "Reconstructed PA [deg]", r"Axial $\Delta$PA [deg]", MASS_DISPLAY["pa"]),
+        (gt_pa, gt_pa+pa_error, pa_mask, "Position angle", r"Ground truth $\phi$ [deg]", r"Reconstructed $\phi$ [deg]", r"$\Delta\phi$ [deg]", MASS_DISPLAY["pa"]),
         (gt_gamma, rec_gamma, None, "Effective density slope", r"Ground truth $\gamma'$", r"Reconstructed $\gamma'$", r"$\Delta\gamma'$", MASS_DISPLAY["gamma"]),
     )
     columns = []
@@ -261,11 +261,11 @@ def _mass_display_audit(**parameters):
 @report_style
 def _plot_mass_scalar_recovery(out_path, *, window_label=None, show_error_row=True, **parameters):
     columns = _mass_recovery_columns(**parameters)
-    fig = plt.figure(figsize=(SUPPLEMENTARY_WIDTH_IN, 3.71 if show_error_row else 2.85))
+    fig = plt.figure(figsize=(SUPPLEMENTARY_WIDTH_IN, 3.41 if show_error_row else 2.85))
     science_axes, densities, handles, count_axes, joined_ticks = [], [], [], [], []
     # Three columns need more tick-label clearance than the two-column overview.
     width = .198
-    lower_bottom, lower_height = .62, .95
+    lower_bottom, lower_height = .62, .65
     upper_bottom = lower_bottom+lower_height if show_error_row else .52
     upper_height = width*fig.get_figwidth()
     for i, column in enumerate(columns):
@@ -322,11 +322,12 @@ def _plot_mass_scalar_recovery(out_path, *, window_label=None, show_error_row=Tr
             panel_label(lower, chr(100+i), x=4.6/(72*upper_height),
                         y=1-4.7/(72*lower_height), ha='left', va='top')
             science_axes.append(lower)
-            # The lower-row extreme ticks are deliberately unlabeled, so no
-            # boundary label translation is required on either left y-axis.
-            joined_ticks.append((count,1,'top',-2))
+            # With the compact error row, lift the upper endpoint label
+            # while retaining the lower-row tick locations and labels.
+            joined_ticks.extend(((upper,0,'bottom',.5), (count,1,'top',-2)))
     if count_axes:
         share_system_count_axes(count_axes)
+        count_axes[-1].yaxis.label.set_fontsize(science_axes[-1].yaxis.label.get_fontsize())
         # All three lower panels retain the same right-hand count scale.
         # Show the tick marks on the first two panels without repeating the
         # numeric count labels, which belong to the rightmost panel only.
@@ -337,7 +338,9 @@ def _plot_mass_scalar_recovery(out_path, *, window_label=None, show_error_row=Tr
         for density in densities:
             density.set_clim(0, max(1., maximum))
         cax = fig.add_axes((.93, upper_bottom/fig.get_figheight(), .015, upper_height/fig.get_figheight()))
-        count_colorbar(fig, densities[0], cax=cax)
+        bar = count_colorbar(fig, densities[0], cax=cax)
+        bar.ax.set_title("Count", fontsize=9, pad=8)
+        bar.ax.tick_params(labelsize=8.5)
         if show_error_row:
             joined_ticks.append((cax,0,'bottom',2))
     if joined_ticks:
@@ -347,11 +350,11 @@ def _plot_mass_scalar_recovery(out_path, *, window_label=None, show_error_row=Tr
         fig.canvas.draw()
         renderer = fig.canvas.get_renderer()
         panel_top = max(ax.title.get_window_extent(renderer).y1 for ax in science_axes if ax.title.get_text())/fig.dpi
-        top_legend = paper_legend(fig, handles, ['One-to-one', 'Conditional median', 'Conditional 16th–84th percentiles'],
+        top_legend = paper_legend(fig, handles, ['One-to-one', 'Median', PERCENTILE_LABEL],
                                 loc='lower center', bbox_to_anchor=(.49, (panel_top+5/72)/fig.get_figheight()), ncol=3,
                                 fontsize=8, **legend_kwargs())
     legend = (paper_legend(fig, handles=error_legend_handles(shaded=True, axes=science_axes), loc='lower center',
-                         bbox_to_anchor=(.49,.02), ncol=2, fontsize=8, **legend_kwargs())
+                         bbox_to_anchor=(.49,.02), single_row=True, fontsize=8, **legend_kwargs())
               if show_error_row else None)
     finish_paper_figure(fig, title='Mock: effective mass-parameter recovery'+(' — '+window_label if window_label else ''), axes=science_axes,
                         legend=legend, heading_artists=() if top_legend is None else (top_legend,))
@@ -391,7 +394,7 @@ def _plot_mass_error_distributions(out_path, q_error, gamma_error, pa_error, *, 
     fig.subplots_adjust(left=.075, right=.985, top=.83, bottom=.15, wspace=.25, hspace=.68)
     specs = ((q_error, r"$\Delta q$", "Axis-ratio error", MASS_DISPLAY["q"]),
              (gamma_error, r"$\Delta\gamma'$", "Density-slope error", MASS_DISPLAY["gamma"]),
-             (pa_error, r"Axial $\Delta$PA [deg]", "PA error", MASS_DISPLAY["pa"]))
+             (pa_error, r"$\Delta\phi$ [deg]", "Position-angle error", MASS_DISPLAY["pa"]))
     for row in range(2):
         for col, (values, xlabel, title, display) in enumerate(specs):
             ax = axes[row, col]

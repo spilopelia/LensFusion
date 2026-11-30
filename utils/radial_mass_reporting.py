@@ -82,7 +82,7 @@ def render_radial_structure(prepared, *, system_id=None, width_mm=178, individua
     width = width_mm / 25.4
     height = 3.2
     fields = [('q', r'$q(\theta)$', 'Axis ratio'),
-              ('pa_twist', r'$\Delta{\rm PA}(\theta)$ [deg]', 'Position-angle twist'),
+              ('pa_twist', r'$\Delta\phi(\theta)$ [deg]', 'Position-angle twist'),
               ('slope', r"$\gamma'_{\rm loc}(\theta)$", 'Local density slope')]
     with plt.rc_context(rc):
         fig, axes = plt.subplots(1, 3, figsize=(width, height))

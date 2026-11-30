@@ -212,7 +212,7 @@ def mass_structure_publication(path, median_map, median_iso, shapes, slopes, *, 
         axes[0,0].set(title='Convergence',xlabel=r'$\Delta x$ [arcsec]',ylabel=r'$\Delta y$ [arcsec]')
         axes[0,0].xaxis.set_major_locator(MaxNLocator(4)); axes[0,0].yaxis.set_major_locator(MaxNLocator(4))
         style_axis(axes[0,0],both=True); axes[0,0].grid(False)
-        fields=[(axes[0,1],'Axis ratio',r'$q(\theta)$'),(axes[1,0],'Position angle',r'PA$(\theta)$ [deg]'),(axes[1,1],'Local density slope',r"$\gamma'_{\rm loc}(\theta)$")]
+        fields=[(axes[0,1],'Axis ratio',r'$q(\theta)$'),(axes[1,0],'Position angle',r'$\phi(\theta)$ [deg]'),(axes[1,1],'Local density slope',r"$\gamma'_{\rm loc}(\theta)$")]
         shapes = list(shapes)
         slopes = list(slopes)
         shape_reference = next((p for p in shapes if p is not None), None)

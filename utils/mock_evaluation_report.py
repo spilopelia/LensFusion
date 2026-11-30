@@ -72,7 +72,7 @@ LEGACY_20260923_SOURCE_R50_RECOVERY_ABS_FRAC_THRESHOLD = 0.30
 # Square scientific panels and separate narrow colorbars are sized consistently
 # for individual columns and the two-column recovery figure.
 RECOVERY_COLUMN_WIDTH_IN = PAPER_WIDTH_IN / 2
-RECOVERY_FIGURE_HEIGHT_IN = 5.05
+RECOVERY_FIGURE_HEIGHT_IN = 4.845
 
 RECOVERY_STATE_LABELS = {
     -1: "Ground truth ineligible",
@@ -1565,13 +1565,14 @@ def _recovery_column_specifications(metrics: Mapping[str, Any]):
 def _draw_recovery_distribution_column(fig, spec, *, left, width, show_legend=True,
                                        show_error_row=True, joined=False):
     height = width * fig.get_figwidth() / fig.get_figheight()
-    upper_bottom = ((.65+1.305 if show_error_row else .52)/fig.get_figheight()
+    lower_height = 1.10  # Joined overview only; standalone columns retain their layout.
+    upper_bottom = ((.65+lower_height if show_error_row else .52)/fig.get_figheight()
                     if joined else .455)
     upper = fig.add_axes((left, upper_bottom, width, height))
     colorbar = fig.add_axes((left+width+.0792/fig.get_figwidth(), upper_bottom,
                              .0864/fig.get_figwidth(), height))
     lower = (fig.add_axes((left, .65/fig.get_figheight() if joined else .13,
-                          width, 1.305/fig.get_figheight() if joined else .225), sharex=upper)
+                          width, lower_height/fig.get_figheight() if joined else .225), sharex=upper)
              if show_error_row else None)
     gt, rec = _recovery_series(spec["gt"], spec["rec"], spec["mask"])
     gt, rec = gt[gt > 0], rec[gt > 0]
@@ -1580,6 +1581,9 @@ def _draw_recovery_distribution_column(fig, spec, *, left, width, show_legend=Tr
         xlabel="", ylabel=spec["ylabel"], title=spec["title"],
         bounds=display["bounds"], ticks=display["ticks"], bin_edges=display["edges"],
         show_legend=show_legend)
+    if joined:
+        colorbar.set_title("Count", fontsize=9, pad=8)
+        colorbar.tick_params(labelsize=8.5)
     if not show_error_row:
         upper.set_xlabel(spec['xlabel'])
         return upper, None
@@ -1593,10 +1597,19 @@ def _draw_recovery_distribution_column(fig, spec, *, left, width, show_legend=Tr
     if joined:
         lower.tick_params(top=False)
         upper.spines['bottom'].set_visible(False)
-        # Keep both y scales readable at the shared boundary. The values and
-        # limits stay intact; only the two boundary labels move apart.
+        # Keep the count ticks below the colourbar without moving either axis.
+        # Use multiples of ten for normal cohorts and integer steps for small ones.
+        from matplotlib.ticker import FixedLocator
+        count_ax = fig.axes[-1]
+        tick_ceiling = .9 * count_ax.get_ylim()[1]
+        step = 10 * int(tick_ceiling / 30)
+        if step == 0:
+            step = max(1, int(tick_ceiling / 3))
+        count_ax.yaxis.set_major_locator(FixedLocator(
+            step * np.arange(min(3, int(tick_ceiling / step)) + 1)))
+        # Keep the remaining y-scale endpoint labels apart at the shared boundary.
         separate_joined_ticks(fig, (upper,0,'bottom',2), (colorbar,0,'bottom',2),
-                              (lower,1,'top',-2), (fig.axes[-1],1,'top',-2))
+                              (lower,1,'top',-2))
     return upper, lower
 
 
@@ -1686,6 +1699,7 @@ def _save_recovery_overview(metrics: Mapping[str, Any], out_path: Path, *, show_
                 fig.axes[-1].set_ylabel('')
             else:
                 lower.set_ylabel('')
+                fig.axes[-1].yaxis.label.set_fontsize(lower.yaxis.label.get_fontsize())
             # Lower letters live inside their own panel, clear of the shared edge.
             panel_label(lower, chr(99+i), x=.025, y=.95, ha='left', va='top')
             axes.append(lower)
@@ -2133,9 +2147,8 @@ def _save_robustness_overview(metrics: Mapping[str, Any], out_path: Path):
         if i < 2:
             count_axis.set_ylabel("")
             count_axis.tick_params(right=False, labelright=False)
-        else:
-            count_axis.set_ylabel("Systems", fontsize=7)
     share_system_count_axes(count_axes)
+    count_axes[-1].yaxis.label.set_fontsize(axes[0].yaxis.label.get_fontsize())
     handles, _ = axes[0].get_legend_handles_labels()
     # An unavailable first panel must not hide the keys for available panels.
     if not handles:

@@ -5106,7 +5106,7 @@ def plot_chi2_ranked_grid(
         )
 
     # titles
-    pretty = {'source':'Source', 'convergence':'Convergence', 'lens_light':'Lens light', 'measurement':'Measurement', 'deflected_source':'Deflected source', 'residual':'Residual'}
+    pretty = {'source':'Source', 'convergence':'Convergence', 'lens_light':'Lens light', 'measurement':'Measurement', 'deflected_source':'Deflected source', 'residual':('Norm. residual' if publication else 'Residual')}
     if source_plane_labels is not None:
         for plane_index, plane_label in enumerate(source_plane_labels):
             pretty[f"source_plane_{plane_index}"] = str(plane_label)
@@ -5133,7 +5133,7 @@ def plot_chi2_ranked_grid(
         elif name == 'deflected_source':
             axs[0,j].set_title('GT' if role == 'gt_source_only' else sampler_label, fontsize=(7 if publication else 28), pad=(3 if publication else 16))
         elif name == 'residual':
-            axs[0,j].set_title('Residuals', fontsize=(7 if publication else 28), pad=(3 if publication else 16))
+            axs[0,j].set_title('' if publication else 'Residuals', fontsize=(7 if publication else 28), pad=(3 if publication else 16))
         else:
             if role == 'pred': title = sampler_label
             elif role in {'gt', 'gt_only'}: title = 'GT'
@@ -5194,7 +5194,7 @@ def plot_chi2_ranked_grid(
                 (cmap_for_quantity('measurement'), light_cbar_norm,
                  [.001,.01,.1,1], [r'$\leq 0.001$','0.01','0.1','1'], light_cbar_label),
                 (cmap_for_quantity('residual'), Normalize(vmin=-5,vmax=5),
-                 [-5,-2.5,0,2.5,5], [r'$\leq -5\sigma$',r'$-2.5\sigma$','0',r'$2.5\sigma$',r'$\geq 5\sigma$'], "Residuals")]
+                 [-5,-2.5,0,2.5,5], [r'$\leq -5\sigma$',r'$-2.5\sigma$','0',r'$2.5\sigma$',r'$\geq 5\sigma$'], "Norm. residual")]
         # Measure the bottom-row scale labels, then leave six physical points
         # before the horizontal bars, independent of page height or row count.
         bottom_artists = [text for ax in axs[-1] for text in ax.texts if text.get_visible()]

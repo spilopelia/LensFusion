@@ -105,9 +105,10 @@ def legend_kwargs():
                 handler_map={Line2D: SingleLineHandler(numpoints=1)})
 
 
-def paper_legend(fig, *args, **kwargs):
+def paper_legend(fig, *args, single_row=False, **kwargs):
     """Figure key: up to three entries on one row, otherwise two row-major rows.
 
+    A caller may opt into a single row for a sufficiently wide figure.
     Convert logical reading order to Matplotlib's column-major input order.
     In particular, three recovery passes precede the two grey support/count keys.
     """
@@ -123,8 +124,8 @@ def paper_legend(fig, *args, **kwargs):
     handles = list(handles)
     labels = list(labels) if labels is not None else [h.get_label() for h in handles]
     count = len(handles)
-    columns = count if count <= 3 else (count+1)//2
-    if count > 3:
+    columns = count if single_row or count <= 3 else (count+1)//2
+    if not single_row and count > 3:
         order = [i for col in range(columns) for i in (col, col+columns) if i < count]
         handles, labels = [handles[i] for i in order], [labels[i] for i in order]
     kwargs.pop('ncol', None)
