@@ -21,7 +21,8 @@ Use this environment as your notebook kernel. Run Python commands and `sbatch` f
 
 ## Data and weights
 
-Place downloaded files as follows, or edit `configs/paths.yaml`:
+Place downloaded files at https://doi.org/10.5281/zenodo.
+24577053 as follows, or edit `configs/paths.yaml`:
 
 | Location | Contents |
 | --- | --- |
